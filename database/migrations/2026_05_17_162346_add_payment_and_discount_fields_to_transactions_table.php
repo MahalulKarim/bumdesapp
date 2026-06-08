@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('transactions', function (Blueprint $table) {
-           $table->enum('payment_method', ['cash', 'transfer'])->default('cash')->after('invoice_code');
+           $table->enum('payment_method', ['cash', 'transfer','qris'])->default('cash')->after('invoice_code');
             $table->enum('payment_status', ['lunas', 'kredit'])->default('lunas')->after('payment_method');
             $table->integer('discount_amount')->default(0)->after('total_price'); // Menyimpan nominal diskon (Rp)
             $table->integer('grand_total')->default(0)->after('discount_amount'); // Total setelah diskon (Total - Diskon)

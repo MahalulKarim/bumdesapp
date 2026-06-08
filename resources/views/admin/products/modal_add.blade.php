@@ -31,6 +31,13 @@
                             <input type="text" name="sku" class="form-control" placeholder="Scan atau ketik kode unik" required>
                         </div>
                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Type Produk</label>
+                            <select name="product_type" id="" class="form-select">
+                                <option value="produk_jual">Produk Jual (Muncul di Kasir POS)</option>
+                                <option value="bahan_baku">Bahan Baku (Internal Produksi)</option>
+                            </select>
+                        </div>
+                       <div class="col-md-6 mb-3">
                             <label class="form-label fw-bold">Satuan Barang</label>
                             <input type="text" class="form-control" list="unitOptions" name="unit" placeholder="Pilih atau ketik satuan baru..." required>
                             <datalist id="unitOptions">

@@ -3,6 +3,7 @@
     $title='POS'
 @endphp
 @section('content')
+@include('admin.pos.alerts.alerts')
 <style>
     /* Mengatur ukuran dan tampilan scrollbar horizontal agar super minimalis */
 .custom-scrollbar::-webkit-scrollbar {
@@ -176,94 +177,96 @@
                 <div class="flex-grow-1 overflow-y-auto mb-3" id="cart-items" style="max-height: 280px; min-height: 200px;">
                 </div>
                 
-<div class="border-top pt-3">
-       
-        
-        <div class="row g-2 align-items-center mb-2">
-            <div class="col-5">
-                <span class="small text-secondary">Diskon</span>
-            </div>
-            <div class="col-7">
-                <div class="input-group input-group-sm">
-                    <select class="form-select border-end-0 bg-warning text-white" id="discount-type" style="max-width: 70px;">
-                        <option value="percentage">%</option>
-                        <option value="fixed">Rp</option>
-                    </select>
-                    <input type="number" id="discount-value" class="form-control bg-warning text-white text-end" value="0">
-                </div>
-            </div>
-        </div>
+                <div class="border-top pt-3">
+                
+                    
+                    <div class="row g-2 align-items-center mb-2">
+                        <div class="col-5">
+                            <span class="small text-secondary">Diskon</span>
+                        </div>
+                        <div class="col-7">
+                            <div class="input-group input-group-sm">
+                                <select class="form-select border-end-0 bg-warning text-white" id="discount-type" style="max-width: 70px;">
+                                    <option value="percentage">%</option>
+                                    <option value="fixed">Rp</option>
+                                </select>
+                                <input type="number" id="discount-value" class="form-control bg-warning text-white text-end" value="0">
+                            </div>
+                        </div>
+                    </div>
 
-        <div class="d-flex justify-content-between mb-3 border-top pt-2">
-            <span class="fw-bold text-dark mt-1">Total bayar</span>
-            <span class="fw-bolder text-primary fs-4" id="label-grandtotal">Rp 0</span>
-        </div>
+                    <div class="d-flex justify-content-between mb-3 border-top pt-2">
+                        <span class="fw-bold text-dark mt-1">Total bayar</span>
+                        <span class="fw-bolder text-primary fs-4" id="label-grandtotal">Rp 0</span>
+                    </div>
 
-        <div class="mb-3">
-            <label class="small text-secondary fw-semibold mb-1 d-block">Jenis Transaksi:</label>
-            <div class="row g-2">
-                <div class="col-6">
-                    <input type="radio" class="btn-check" name="transaction_type" id="type-tunai" value="tunai" checked>
-                    <label class="btn btn-sm btn-outline-primary w-100 py-2 fw-semibold" for="type-tunai">
-                        <i class="bi bi-wallet2 me-1"></i> Tunai (Langsung)
-                    </label>
-                </div>
-                <div class="col-6">
-                    <input type="radio" class="btn-check" name="transaction_type" id="type-kredit" value="kredit">
-                    <label class="btn btn-sm btn-outline-primary w-100 py-2 fw-semibold" for="type-kredit">
-                        <i class="bi bi-calendar-event me-1"></i> Kredit / Tempo
-                    </label>
-                </div>
-            </div>
-        </div>
+                    <div class="mb-3">
+                        <label class="small text-secondary fw-semibold mb-1 d-block">Jenis Transaksi:</label>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <input type="radio" class="btn-check" name="transaction_type" id="type-tunai" value="tunai" checked>
+                                <label class="btn btn-sm btn-outline-primary w-100 py-2 fw-semibold" for="type-tunai">
+                                    <i class="bi bi-wallet2 me-1"></i> Tunai (Langsung)
+                                </label>
+                            </div>
+                            <div class="col-6">
+                                <input type="radio" class="btn-check" name="transaction_type" id="type-kredit" value="kredit">
+                                <label class="btn btn-sm btn-outline-primary w-100 py-2 fw-semibold" for="type-kredit">
+                                    <i class="bi bi-calendar-event me-1"></i> Kredit / Tempo
+                                </label>
+                            </div>
+                        </div>
+                    </div>
 
-        <div id="payment-method-container" class="mb-3">
-            <label class="small text-secondary fw-semibold mb-1 d-block" id="label-method-title">Metode Pembayaran:</label>
-            <div class="row g-2">
-                <div class="col-4">
-                    <input type="radio" class="btn-check" name="payment_method" id="pay-cash" value="cash" checked>
-                    <label class="btn btn-sm btn-outline-secondary w-100 py-2" for="pay-cash">Cash</label>
-                </div>
-                <div class="col-4">
-                    <input type="radio" class="btn-check" name="payment_method" id="pay-transfer" value="transfer">
-                    <label class="btn btn-sm btn-outline-secondary w-100 py-2" for="pay-transfer">Transfer</label>
-                </div>
-                <div class="col-4">
-                    <input type="radio" class="btn-check" name="payment_method" id="pay-qris" value="qris">
-                    <label class="btn btn-sm btn-outline-secondary w-100 py-2" for="pay-qris">QRIS</label>
-                </div>
-            </div>
-        </div>
+                    <div id="payment-method-container" class="mb-3">
+                        <label class="small text-secondary fw-semibold mb-1 d-block" id="label-method-title">Metode Pembayaran:</label>
+                        <div class="row g-2">
+                            <div class="col-4">
+                                <input type="radio" class="btn-check" name="payment_method" id="pay-cash" value="cash" checked>
+                                <label class="btn btn-sm btn-outline-secondary w-100 py-2" for="pay-cash">Cash</label>
+                            </div>
+                            <div class="col-4">
+                                <input type="radio" class="btn-check" name="payment_method" id="pay-transfer" value="transfer">
+                                <label class="btn btn-sm btn-outline-secondary w-100 py-2" for="pay-transfer">Transfer</label>
+                            </div>
+                            <div class="col-4">
+                                <input type="radio" class="btn-check" name="payment_method" id="pay-qris" value="qris">
+                                <label class="btn btn-sm btn-outline-secondary w-100 py-2" for="pay-qris">QRIS</label>
+                            </div>
+                        </div>
+                    </div>
 
-        <div id="cash-calculation-container">
-            <div class="mb-2">
-                <label class="small text-secondary fw-semibold mb-1 d-block" id="label-pay-title">Jumlah Bayar / Uang Diterima:</label>
-                <div class="input-group">
-                    <span class="input-group-text bg-light fw-bold text-secondary">Rp</span>
-                    <input type="text" id="input-pay-amount" class="form-control form-control-lg fw-bold text-end text-success" placeholder="0" style="font-size: 1.25rem;">
+                    <div id="cash-calculation-container">
+                        <div class="mb-2">
+                            <label class="small text-secondary fw-semibold mb-1 d-block" id="label-pay-title">Jumlah Bayar / Uang Diterima:</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light fw-bold text-secondary">Rp</span>
+                                <input type="text" id="input-pay-amount" class="form-control form-control-lg fw-bold text-end text-success" placeholder="0" style="font-size: 1.25rem;">
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-1 mb-3 justify-content-between" id="fast-money-buttons">
+                            <button type="button" class="btn btn-xs btn-light border flex-grow-1 btn-fast-cash" data-amount="pas">Uang Pas</button>
+                            <button type="button" class="btn btn-xs btn-light border flex-grow-1 btn-fast-cash" data-amount="20000">20k</button>
+                            <button type="button" class="btn btn-xs btn-light border flex-grow-1 btn-fast-cash" data-amount="50000">50k</button>
+                            <button type="button" class="btn btn-xs btn-light border flex-grow-1 btn-fast-cash" data-amount="100000">100k</button>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center p-2 rounded-3 bg-light border mb-3">
+                            <span class="small fw-semibold text-secondary" id="label-dynamic-status">Uang Kembalian</span>
+                            <span class="fw-bolder text-dark fs-5" id="label-change-amount">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-primary w-100 py-3 fw-bold rounded-3 mb-2 shadow" id="btn-submit-pos">
+                        <i class="bi bi-check-circle-fill me-2"></i>Simpan Transaksi (F9)
+                    </button>
+
+                    
+                    <button type="button" class="btn btn-outline-danger w-100 py-2 small border-0" id="btn-clear-cart">
+                        <i class="bi bi-trash me-1"></i> Hapus Keranjang (Esc)
+                    </button>
                 </div>
-            </div>
-
-            <div class="d-flex flex-wrap gap-1 mb-3 justify-content-between" id="fast-money-buttons">
-                <button type="button" class="btn btn-xs btn-light border flex-grow-1 btn-fast-cash" data-amount="pas">Uang Pas</button>
-                <button type="button" class="btn btn-xs btn-light border flex-grow-1 btn-fast-cash" data-amount="20000">20k</button>
-                <button type="button" class="btn btn-xs btn-light border flex-grow-1 btn-fast-cash" data-amount="50000">50k</button>
-                <button type="button" class="btn btn-xs btn-light border flex-grow-1 btn-fast-cash" data-amount="100000">100k</button>
-            </div>
-
-            <div class="d-flex justify-content-between align-items-center p-2 rounded-3 bg-light border mb-3">
-                <span class="small fw-semibold text-secondary" id="label-dynamic-status">Uang Kembalian</span>
-                <span class="fw-bolder text-dark fs-5" id="label-change-amount">Rp 0</span>
-            </div>
-        </div>
-
-        <button type="button" class="btn btn-primary w-100 py-3 fw-bold rounded-3 mb-2 shadow" id="btn-submit-pos">
-            <i class="bi bi-check-circle-fill me-2"></i>Simpan Transaksi (F9)
-        </button>
-        <button type="button" class="btn btn-outline-danger w-100 py-2 small border-0" id="btn-clear-cart">
-            <i class="bi bi-trash me-1"></i> Hapus Keranjang
-        </button>
-    </div>
                 
                 
                 </div>
@@ -293,17 +296,7 @@ $(document).ready(function() {
     });
 });
 
-// $('#select-member').on('change', function() {
-//     let selectedMemberId = $(this).val();
-    
-//     // if (memberId) {
-//     //     // Jika member dipilih, otomatis set tipe harga ke 'Harga Member'
-//     //     $('#price-type-select').val('price_member').trigger('change');
-//     // } else {
-//     //     // Jika dihapus/dikosongkan, kembalikan ke 'Harga Umum'
-//     //     $('#price-type-select').val('price_common').trigger('change');
-//     // }
-// });
+
 
   // ====================================================
 // STATE MANAGEMENT & LOCALSTORAGE MULTI TAB
@@ -353,6 +346,53 @@ let hasMoreData = true;
 let globalStockPolicy = 1;
 
 $(document).ready(function() {
+
+
+
+    document.addEventListener('keydown', function (event) {
+    let targetButtonId = null;
+
+    // Memetakan tombol keyboard ke ID tombol HTML
+    switch (event.key) {
+        case 'F2':
+            event.preventDefault(); // Mencegah fungsi bawaan browser
+            targetButtonId = '';
+            $('#search-pos').focus();
+            break;
+        case 'F4':
+            event.preventDefault();
+            targetButtonId = 'btn-add-tab';
+            break;
+        case 'F9':
+            event.preventDefault();
+            targetButtonId = 'btn-submit-pos';
+            break;
+        case 'Escape': // 'Escape' adalah nama key untuk tombol Esc
+            event.preventDefault();
+            targetButtonId = 'btn-clear-cart';
+            break;
+        default:
+            return; // Keluar dari fungsi jika tombol yang ditekan tidak terdaftar
+    }
+
+    // Eksekusi klik jika tombol ditemukan di halaman dan tidak sedang disabled
+    if (targetButtonId) {
+        const btn = document.getElementById(targetButtonId);
+        if (btn) {
+            if (!btn.disabled) {
+                btn.click();
+            } else {
+                console.log(`Tombol ${targetButtonId} sedang dinonaktifkan.`);
+            }
+        }
+    }
+});
+
+
+
+
+
+
     // 1. Inisialisasi Data dari Storage
     loadStateFromStorage();
     renderTabsHeader();
@@ -368,6 +408,7 @@ $(document).ready(function() {
     });
 
     let searchTimeout;
+
     $('#search-pos').on('input', function() {
         clearTimeout(searchTimeout);
         searchQuery = $(this).val();
@@ -434,7 +475,7 @@ $(document).ready(function() {
         const tabKeys = Object.keys(posState.tabs);
         
         if (tabKeys.length <= 1) {
-            alert('Minimal harus ada 1 antrean aktif!');
+            showAlert('Minimal harus ada 1 antrean aktif!');
             return;
         }
 
@@ -482,13 +523,40 @@ $(document).ready(function() {
         saveStateToStorage();
     });
 
-    $('#btn-clear-cart').on('click', function() {
-        if(confirm('Kosongkan antrean belanja ini?')) {
-            getCurrentTab().cart = [];
-            saveStateToStorage();
-            renderCart();
-        }
-    });
+// 1. Ketika Tombol "Bersihkan Keranjang/Antrean" Diklik
+$('#btn-clear-cart').on('click', function() {
+    // Ambil data tab aktif menggunakan fungsi bawaan Anda
+    const tabAktif = getCurrentTab();
+    
+    // Ambil nama atau identifier dari tab tersebut. 
+    // (Silakan sesuaikan '.name' atau '.label' atau '.id' sesuai struktur objek tab Anda)
+    const namaAntreanAktif = tabAktif.name || 'Antrean Aktif'; 
+
+    // Isi nama antrean ke dalam elemen span di dalam modal
+    $('#confirmTargetName').text(namaAntreanAktif);
+
+    // Tampilkan Modal Konfirmasi Bootstrap
+    const modalElement = document.getElementById('posConfirmModal');
+    const modalInstance = new bootstrap.Modal(modalElement);
+    modalInstance.show();
+});
+
+// 2. Ketika Tombol "Ya, Hapus" di Dalam Modal Diklik
+$('#btn-confirm').on('click', function() {
+    // Eksekusi logika pengosongan keranjang Anda
+    getCurrentTab().cart = [];
+    saveStateToStorage();
+    renderCart();
+
+    // Sembunyikan modal setelah berhasil menghapus
+    const modalElement = document.getElementById('posConfirmModal');
+    const modalInstance = bootstrap.Modal.getInstance(modalElement);
+    if (modalInstance) {
+        modalInstance.hide();
+    }
+    
+    
+});
 
     // Aksi saat Jenis Transaksi Diubah (Tunai / Kredit)
 // Aksi saat Jenis Transaksi Diubah (Tunai / Kredit)
@@ -566,7 +634,7 @@ function renderTabsHeader() {
         html += `
             <li class="nav-item position-relative flex-shrink-0" style="margin-right: 4px;">
                 <button type="button" class="btn btn-sm ${activeClass} rounded-pill pe-4 ps-3 switch-pos-tab shadow-sm" data-tab-id="${tabId}" style="font-size: 0.8rem; white-space: nowrap;">
-                    ${tab.name} ${itemCount > 0 ? `<span class="badge bg-danger rounded-circle ms-1" style="font-size: 0.65rem; padding: 3px 6px;">${itemCount}</span>` : ''}
+                    ${tab.name}
                 </button>
                 <span class="close-pos-tab position-absolute text-muted hover-danger" data-tab-id="${tabId}" style="top: 50%; right: 10px; transform: translateY(-50%); cursor: pointer; font-size: 0.75rem;">
                     <i class="bi bi-x-lg"></i>
@@ -722,8 +790,8 @@ function addToCart(product) {
     let existingItem = currentTab.cart.find(item => item.id === product.id);
 
     if (globalStockPolicy === 1) {
-        if (existingItem && existingItem.qty >= product.stock) { return alert('Stok tidak mencukupi!'); }
-        if (!existingItem && product.stock < 1) { return alert('Stok produk ini kosong!'); }
+        if (existingItem && existingItem.qty >= product.stock) { return showAlert('Stok tidak mencukupi!'); }
+        if (!existingItem && product.stock < 1) { return showAlert('Stok produk ini kosong!'); }
     }
 
     if (existingItem) {
@@ -805,7 +873,7 @@ function updateQty(index, val) {
         currentTab.cart.splice(index, 1);
     } else {
         if (globalStockPolicy === 1 && targetQty > item.stock) {
-            alert('Batas maksimum stok terlampaui!');
+            showAlert('Batas maksimum stok terlampaui!');
             item.qty = item.stock;
         } else {
             item.qty = targetQty;
@@ -861,7 +929,7 @@ $('#btn-submit-pos').on('click', function() {
    
 
     let currentTab = getCurrentTab();
-    if(currentTab.cart.length === 0) return alert('Keranjang masih kosong!');
+    if(currentTab.cart.length === 0) return showAlert('Keranjang masih kosong!');
 
     // 1. Ambil data pembayaran dan totalan terlebih dahulu
     let userPay = currentTab.payAmount || 0;
@@ -879,18 +947,20 @@ $('#btn-submit-pos').on('click', function() {
     // 2. Validasi Jenis Transaksi Sebelum Kirim AJAX
     // Validasi jika jenisnya tunai (tidak boleh kurang)
     if (currentTab.transactionType === 'tunai' && userPay < grandTotal) {
-        alert('Maaf, jumlah pembayaran tunai kurang dari total tagihan!');
+        showAlert('Maaf, jumlah pembayaran tunai kurang dari total tagihan!');
         return;
     }
 
     // Validasi jika jenisnya kredit (DP tidak boleh melebihi total belanja)
     if (currentTab.transactionType === 'kredit' && userPay > grandTotal) {
-        alert('Uang muka (DP) tidak boleh melebihi total nilai tagihan transaksi!');
+        showAlert('Uang muka (DP) tidak boleh melebihi total nilai tagihan transaksi!');
         return;
     }
         let selectedMemberId = $('#select-member').val() || null;
     // 3. Susun Data Transaksi (Sekarang userPay sudah aman didefinisikan)
 
+
+    
 
 
     
@@ -912,21 +982,24 @@ $('#btn-submit-pos').on('click', function() {
         _token: $('meta[name="csrf-token"]').attr('content')
     };
 
-
-
-
-
-
-    console.log(dataTransaksi);
+    // console.log(dataTransaksi);
 
     // 4. Kirim Data via AJAX
+    // 4. Kirim Data via AJAX
+    const $btn = $(this); // Simpan konteks tombol
+
+    // Ubah status jadi disabled dan ganti teks (tambahkan spinner biar lebih keren)
+    $btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Memproses...');
     $.ajax({
         url: '/admin/pos/store',
         method: 'POST',
         data: dataTransaksi,
         success: function(res) {
             if(res.success) {
-                alert(res.message);
+                
+                fetchProducts();
+                $btn.prop('disabled', false).html('<i class="bi bi-check-circle-fill me-2"></i>Simpan Transaksi (F9)');
+                showAlertSuccess(res.message);
                 
                 // Reset keranjang pada tab yang baru saja sukses dibayar
                 currentTab.cart = [];
@@ -937,9 +1010,32 @@ $('#btn-submit-pos').on('click', function() {
                 applyCurrentTabStateToUI();
                 
                 // Opsional: panggil fungsi cetak struk kamu di sini menggunakan res.invoice atau res.data.id
-            }
-        },
+                if (res.data && res.data.id) {
+                    let idTransaksi = res.data.id;
+                    let urlCetakManual = '/admin/pos/print/' + idTransaksi; // <-- Sesuaikan path ini dengan web.php kamu
+
+                    // Buka jendela baru dengan ukuran pas untuk struk thermal
+                    const printWindow = window.open(
+                        urlCetakManual, 
+                        '_blank', 
+                        'width=450,height=650,top=100,left=100,menubar=no,toolbar=no,location=no,status=no'
+                    );
+                    
+                    if (printWindow) {
+                        printWindow.focus();
+                    }
+                } else {
+                    console.error("ID Transaksi tidak ditemukan dalam respon backend untuk mencetak nota.");
+                }
+            }else {
+            // Jika res.success bernilai false (gagal validasi backend dsb)
+            $btn.prop('disabled', false).html('<i class="bi bi-check-circle-fill me-2"></i>Simpan Transaksi (F9)');
+            showAlert(res.message); 
+        }
+
+       },
        error: function(xhr) {
+        $btn.prop('disabled', false).html('<i class="bi bi-check-circle-fill me-2"></i>Simpan Transaksi (F9)');
             // MENAMPILKAN ERROR SECARA DETAIL DI CONSOLE LOG
             console.error("=== SERVER ERROR DETECTED ===");
             console.log("Status Code:", xhr.status);
@@ -948,10 +1044,10 @@ $('#btn-submit-pos').on('click', function() {
                 console.log("Error Payload:", xhr.responseJSON);
                 
                 // Jika backend mengirimkan pesan custom, tampilkan ke alert
-                alert('Gagal: ' + (xhr.responseJSON.message || 'Terjadi kesalahan sistem.'));
+                showAlert('Gagal: ' + (xhr.responseJSON.message || 'Terjadi kesalahan sistem.'));
             } else {
                 console.log("Raw Response:", xhr.responseText);
-                alert('Terjadi kesalahan pada server (Error ' + xhr.status + '). Cek Console Log untuk detail.');
+                showAlert('Terjadi kesalahan pada server (Error ' + xhr.status + ')');
             }
             console.error("=============================");
         }
@@ -1023,9 +1119,9 @@ $('#form-add-member').on('submit', function(e) {
                 $('#search-product').focus(); // Fallback ke id input barangmu jika variabel global tidak terbaca
             }
 
-            alert('Member baru berhasil ditambahkan!');
+            showAlert('Member baru berhasil ditambahkan!');
         } else {
-            alert('Gagal: Struktur data dari server tidak sesuai.');
+            showAlert('Gagal: Struktur data dari server tidak sesuai.');
         }
         $btnSave.prop('disabled', false).text('Simpan');
     }).fail(function(xhr) {
@@ -1034,7 +1130,7 @@ $('#form-add-member').on('submit', function(e) {
             errMsg = xhr.responseJSON.message;
         }
         
-        if (typeof showAlert === 'function') { showAlert(errMsg); } else { alert(errMsg); }
+        if (typeof showAlert === 'function') { showAlert(errMsg); } else { showAlert(errMsg); }
         $btnSave.prop('disabled', false).text('Simpan');
     });
 });

@@ -9,11 +9,41 @@ use App\Http\Controllers\Admin\ProductController as AdminProduct;
 use App\Http\Controllers\Admin\PosController as AdminPos;
 use App\Http\Controllers\Admin\MemberController as AdminMember;
 
+use App\Http\Controllers\Admin\PurchaseController as AdminPurchase;
+use App\Http\Controllers\Admin\HarvestController as AdminHarvest;
+
+
+use App\Http\Controllers\Admin\StockMutationController as AdminStockMutation;
+
+use App\Http\Controllers\Admin\ReceivableController as AdminReceivable;
+use App\Http\Controllers\Admin\PayableController as AdminPayable;
+use App\Http\Controllers\Admin\SaleReportController as AdminSalesReport;
+use App\Http\Controllers\Admin\PurchaseReportController as AdminPurchaseReport;
+use App\Http\Controllers\Admin\CapitalController as AdminCapital;
+use App\Http\Controllers\Admin\PriveController as AdminPrive;
+use App\Http\Controllers\Admin\EquityReportController as AdminEquityReport;
+use App\Http\Controllers\Admin\OtherIncomeController as AdminOtherIncome;
+use App\Http\Controllers\Admin\OtherExpenseController as AdminOtherExpense;
+use App\Http\Controllers\Admin\FixedAssetController as AdminFixedAssetController;
+use App\Http\Controllers\Admin\CurrentAssetController as AdminCurrentAssetController;
+use App\Http\Controllers\Admin\ThirdPartyDebtController as AdminThirdPartyDebtController;
+use App\Http\Controllers\Admin\DebtInstallmentController as AdminDebtInstallmentController;
+use App\Http\Controllers\Admin\CashierController as AdminCashierController;
+use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
+use App\Http\Controllers\Admin\PostController as AdminPostController;
+
+// KAsir
+use App\Http\Controllers\Kasir\DashboardController as KasirDashboard;
+use App\Http\Controllers\Kasir\PosController as KasirPos;
+use App\Http\Controllers\Kasir\MemberController as KasirMember;
+use App\Http\Controllers\Kasir\PurchaseController as KasirPurchase;
+use App\Http\Controllers\Kasir\HarvestController as KasirHarvest;
+
 
 Route::get('/', function () {
     return view('welcome');
 });
-
+  
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
@@ -27,6 +57,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     Route::post('products/import-excel', [ AdminProduct::class, 'importExcel'])->name('products.import');
     Route::get('products/export-excel', [AdminProduct::class, 'exportExcel'])->name('products.export');
+    Route::post('products/print-barcode', [AdminProduct::class, 'printBarcode'])->name('products.print_barcode');
     Route::resource('products', AdminProduct::class);
 
     Route::prefix('/pos')->name('pos.')->group(function () {
@@ -45,13 +76,189 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     });
 
+    // --- Halaman Input Kulakan Barang Jadi (Supplier) ---
+    Route::prefix('/purchase')->name('purchase.')->group(function () {
+        Route::get('/', [AdminPurchase::class, 'index'])->name('index');
+        Route::post('/store', [AdminPurchase::class, 'storePurchase'])->name('store');
+        Route::get('/search-product', [AdminPurchase::class, 'searchProduct'])->name('search');
+    });
+
+
+    // --- Halaman Input Setor Hasil Panen (Peternakan Internal) ---
+    Route::prefix('/harvest')->name('harvest.')->group(function () {
+        Route::get('/', [AdminHarvest::class, 'index'])->name('index');
+        Route::post('/harvest/store', [AdminHarvest::class, 'recordPanen'])->name('store');
+        Route::get('/harvest/search-product', [AdminHarvest::class, 'searchProduct'])->name('search');
+        Route::get('/harvest/search-bahan', [AdminHarvest::class, 'searchBahanBaku'])->name('search_bahan');
+        Route::get('/harvest/pemakaian', [AdminHarvest::class, 'pemakaianIndex'])->name('pemakaian');
+        Route::post('/harvest/pemakaian/store', [AdminHarvest::class, 'storePemakaian'])->name('pemakaian.store');
+    });
+
+    // --- Halaman stok mutasi ---
+    Route::prefix('/reports')->name('reports.')->group(function () {
+       Route::get('/stock-mutations', [AdminStockMutation::class, 'index'])->name('stock_mutations');
+       Route::get('/stock-mutations/excel', [AdminStockMutation::class, 'exportExcel'])->name('stock_mutations.excel');
+
+
+    // posisi modal
+
+         Route::get('/equity', [AdminEquityReport::class, 'index'])->name('equity.index');
+        Route::get('/equity/export/excel', [AdminEquityReport::class, 'exportExcel'])->name('equity.exportExcel');
+        Route::get('/equity/export/pdf', [AdminEquityReport::class, 'exportPdf'])->name('equity.exportPdf');
+
+
+
+    });
+    
+    
+    // Ruang Lingkup Manajemen Piutang
+    Route::prefix('/receivables')->name('receivables.')->group(function () {
+        Route::get('/', [AdminReceivable::class, 'index'])->name('index');
+        Route::post('/{id}/pay', [AdminReceivable::class, 'pay'])->name('pay');
+        Route::get('/{id}', [AdminReceivable::class, 'show'])->name('show');
+        Route::get('/{id}/print-pdf', [AdminReceivable::class, 'printPDF'])->name('print_pdf');
+    });
+    // Ruang Lingkup Manajemen Hutang
+    Route::prefix('/payables')->name('payables.')->group(function () {
+        Route::get('/', [AdminPayable::class, 'index'])->name('index');
+        Route::post('/{id}/pay', [AdminPayable::class, 'pay'])->name('pay');
+        Route::get('/{id}', [AdminPayable::class, 'show'])->name('show');
+        Route::get('/{id}/print-pdf', [AdminPayable::class, 'printPDF'])->name('print_pdf');
+    });
+
+
+
+    // Ruang Lingkup Manajemen laporan penjualan
+    Route::prefix('/reports')->name('reports.')->group(function () {
+        // Kelompok Menu Laporan Utama
+            Route::get('/sales', [AdminSalesReport::class, 'index'])->name('sales.index');
+            Route::get('/sales/{id}', [AdminSalesReport::class, 'show'])->name('sales.show');
+            Route::get('/sales/{id}/invoice', [AdminSalesReport::class, 'printInvoice'])->name('sales.invoice');
+            Route::get('/sales-export/pdf', [AdminSalesReport::class, 'exportPDF'])->name('sales.pdf');
+            Route::get('/sales-export/excel', [AdminSalesReport::class, 'exportExcel'])->name('sales.excel');
+        });
+
+    // Ruang Lingkup Manajemen laporan pembelian
+    Route::prefix('/reports')->name('reports.')->group(function () {
+        // Route Laporan Pembelian (Restok)
+        Route::get('/purchases', [AdminPurchaseReport::class, 'index'])->name('purchases.index');
+        Route::get('/purchases/excel', [AdminPurchaseReport::class, 'exportExcel'])->name('purchases.excel');
+        Route::get('/purchases/pdf', [AdminPurchaseReport::class, 'exportPdf'])->name('purchases.pdf');
+        Route::get('/purchases/{id}', [AdminPurchaseReport::class, 'show'])->name('purchases.show');
+        Route::get('/purchases/invoice/{id}', [AdminPurchaseReport::class, 'printInvoice'])->name('purchases.invoice');
+        });
+
+
+    // Ruang Modal awal
+       
+    Route::prefix('/capitals')->name('capitals.')->group(function () {
+        Route::resource('', AdminCapital::class)->parameters(['' => 'capital']);
+
+        Route::get('/action/export-excel', [AdminCapital::class, 'exportExcel'])->name('exportExcel');
+        Route::get('/action/export-pdf', [AdminCapital::class, 'exportPdf'])->name('exportPdf');
+    });
+    // Ruang Pnearikan Modal (Prive)
+       
+    Route::prefix('/prives')->name('prives.')->group(function () {
+       Route::resource('', AdminPrive::class)->parameters(['' => 'prive']);
+        Route::get('/action/export-excel', [AdminPrive::class, 'exportExcel'])->name('exportExcel');
+        Route::get('/action/export-pdf', [AdminPrive::class, 'exportPdf'])->name('exportPdf');
+
+        
+    });
+    Route::prefix('/other-incomes')->name('other-incomes.')->group(function () {
+       Route::resource('', AdminOtherIncome::class)->parameters(['' => 'other_income']);
+        Route::get('/action/export-excel', [AdminOtherIncome::class, 'exportExcel'])->name('exportExcel');
+        Route::get('/action/export-pdf', [AdminOtherIncome::class, 'exportPdf'])->name('exportPdf');
+
+        
+    });
+    Route::prefix('/other-expenses')->name('other-expenses.')->group(function () {
+       Route::resource('', AdminOtherExpense::class)->parameters(['' => 'other_expense']);
+        Route::get('/action/export-excel', [AdminOtherExpense::class, 'exportExcel'])->name('exportExcel');
+        Route::get('/action/export-pdf', [AdminOtherExpense::class, 'exportPdf'])->name('exportPdf');
+
+        
+    });
+
+        Route::prefix('/fixed-assets')->name('fixed-assets.')->group(function () {
+        Route::resource('', AdminFixedAssetController::class)->parameters(['' => 'fixed_asset']);
+            Route::get('/action/export-excel', [AdminFixedAssetController::class, 'exportExcel'])->name('exportExcel');
+            Route::get('/action/export-pdf', [AdminFixedAssetController::class, 'exportPdf'])->name('exportPdf');
+    
+            
+        });
+    
+        Route::prefix('/current-assets')->name('current-assets.')->group(function () {
+        Route::resource('', AdminCurrentAssetController::class)->parameters(['' => 'current_asset']);
+            Route::get('/action/export-excel', [AdminCurrentAssetController::class, 'exportExcel'])->name('exportExcel');
+            Route::get('/action/export-pdf', [AdminCurrentAssetController::class, 'exportPdf'])->name('exportPdf');
+    
+            
+        });
+        Route::prefix('/third-party-debts')->name('third-party-debts.')->group(function () {
+            Route::resource('', AdminThirdPartyDebtController::class)->parameters(['' => 'third_party_debt']);
+            Route::get('/action/export-excel', [AdminThirdPartyDebtController::class, 'exportExcel'])->name('exportExcel');
+            Route::get('/action/export-pdf', [AdminThirdPartyDebtController::class, 'exportPdf'])->name('exportPdf');
+        });
+    
+        Route::prefix('/debt-installments')->name('debt-installments.')->group(function () {
+            Route::post('/store', [AdminDebtInstallmentController::class, 'store'])->name('store');
+            Route::get('/action/export-excel', [AdminDebtInstallmentController::class, 'exportExcel'])->name('exportExcel');
+            Route::get('/action/export-pdf', [AdminDebtInstallmentController::class, 'exportPdf'])->name('exportPdf');
+        });
+        Route::resource('cashiers', AdminCashierController::class);
+        Route::resource('members', AdminMember::class);
+        Route::get('members/{member}/print', [AdminMember::class, 'printCard'])->name('members.printCard');
+        Route::resource('profiles', AdminProfileController::class);
+        Route::put('/password/update', [AdminProfileController::class, 'updateAccount'])->name('password.update');
+        Route::put('/pos-setting/update', [AdminProfileController::class, 'posSetting'])->name('pos-setting.update');
+        
+        Route::resource('posts', AdminPostController::class);
+        
+
     
     // Nanti route admin lainnya (produk, laporan, dll) masuk di sini
 });
 
+
 // Group Route khusus Kasir
-Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->group(function () {
-    Route::get('/dashboard', function() {
-        return "halaman kasir";
-    })->name('kasir.dashboard');
+Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->name('kasir.')->group(function () {
+    Route::get('/dashboard', [KasirDashboard::class, 'index'])->name('dashboard');
+
+    Route::prefix('/pos')->name('pos.')->group(function () {
+        Route::get('/', [KasirPos::class, 'index'])->name('index');
+        Route::get('/search', [KasirPos::class, 'search'])->name('search');
+        Route::get('/find-product/{sku}', [KasirPos::class, 'findProduct'])->name('find');
+        Route::get('/get-products', [KasirPos::class, 'getProducts'])->name('get-products');
+        Route::post('/store', [KasirPos::class, 'store'])->name('store');
+
+        // Sesuaikan prefix URL '/admin/pos' dengan struktur web.php milikmu saat ini
+            Route::get('/print/{id}', [KasirPos::class, 'print'])->name('print');
+
+
+        // ROUTE BARU: Proses simpan member via AJAX dari halaman POS
+        Route::post('/store-member', [KasirMember::class, 'storeFromPOS'])->name('member.storeFromPOS');
+
+    });
+
+    // --- Halaman Input Kulakan Barang Jadi (Supplier) ---
+    Route::prefix('/purchase')->name('purchase.')->group(function () {
+        Route::get('/', [KasirPurchase::class, 'index'])->name('index');
+        Route::post('/store', [KasirPurchase::class, 'storePurchase'])->name('store');
+        Route::get('/search-product', [KasirPurchase::class, 'searchProduct'])->name('search');
+    });
+
+    // --- Halaman Input Setor Hasil Panen (Peternakan Internal) ---
+    Route::prefix('/harvest')->name('harvest.')->group(function () {
+        Route::get('/', [KasirHarvest::class, 'index'])->name('index');
+        Route::post('/harvest/store', [KasirHarvest::class, 'recordPanen'])->name('store');
+        Route::get('/harvest/search-product', [KasirHarvest::class, 'searchProduct'])->name('search');
+        Route::get('/harvest/search-bahan', [KasirHarvest::class, 'searchBahanBaku'])->name('search_bahan');
+        Route::get('/harvest/pemakaian', [KasirHarvest::class, 'pemakaianIndex'])->name('pemakaian');
+        Route::post('/harvest/pemakaian/store', [KasirHarvest::class, 'storePemakaian'])->name('pemakaian.store');
+    });
+
+
+
 });

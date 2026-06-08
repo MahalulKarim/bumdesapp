@@ -31,9 +31,9 @@
 
     <!-- Header Toko -->
     <div class="text-center">
-        <strong style="font-size: 14px;">MKDev Webapps Store</strong><br>
-        <span>Jl. Raya Tegalsari, Kec. Kandeman</span><br>
-        <span>Telp: 0812-3456-7890</span>
+        <strong style="font-size: 14px;">{{ $globalProfile->instansi_name }}</strong><br>
+        <span>{{ $globalProfile->address }}</span><br>
+        <span>Telp: {{ $globalProfile->phone }}</span>
     </div>
 
     <div class="line"></div>

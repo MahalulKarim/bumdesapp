@@ -29,4 +29,9 @@ class Transaction extends Model
     {
         return $this->belongsTo(Member::class, 'member_id');
     }
+    public function user()
+{
+    // Pastikan nama foreign key di tabel transactions kamu sudah sesuai (biasanya user_id)
+    return $this->belongsTo(User::class, 'user_id');
+}
 }
