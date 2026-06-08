@@ -19,7 +19,7 @@ class ProductController extends Controller
         // 1. Ambil semua data kategori untuk dirender menjadi tombol di blade
         $categories = Category::orderBy('name', 'asc')->get();
 
-        // 2. Query dasar produk dengan pencarian dan filter kategori sekaligus
+        // 2. Query dasar produk dengan pencarian dan filter lengkap
         $products = Product::query()
             // Filter Berdasarkan Pencarian Teks Nama / SKU
             ->when($request->search, function ($query, $search) {
@@ -32,9 +32,13 @@ class ProductController extends Controller
             ->when($request->category_id, function ($query, $categoryId) {
                 $query->where('category_id', $categoryId);
             })
+            // KUNCI BARU: Filter Berdasarkan Tipe Produk (Bahan Baku / Produk Jual)
+            ->when($request->product_type, function ($query, $productType) {
+                $query->where('product_type', $productType);
+            })
             ->latest()
             ->paginate(12)
-            ->withQueryString(); // Menjaga link pagination halaman tetap mengikat filter
+            ->withQueryString(); // Menjaga link pagination halaman tetap mengikat semua filter
 
         return view('admin.products.index', compact('products', 'categories'));
     }
@@ -51,6 +55,7 @@ class ProductController extends Controller
             'price_wholesale' => 'required|numeric',
             'stock'           => 'required|integer',
             'min_stock'       => 'required|integer',
+            'product_type'       => 'required',
             'unit'       => 'required|string|max:255',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048', // Batasan 2MB
         ]);
@@ -134,36 +139,80 @@ class ProductController extends Controller
         }
     }
 
-    public function exportExcel()
-    {
-        // 1. Ambil data produk beserta relasi kategorinya
-        $products = Product::with('category')->get();
-
-        // 2. Tentukan Header Excel
-        $data = [
-            ['SKU', 'Nama Produk', 'Kategori', 'Satuan', 'Stok', 'Stok Min', 'Harga Modal', 'Harga Umum', 'Harga Member', 'Harga Grosir']
-        ];
-
-        // 3. Masukkan data produk ke dalam array
-        foreach ($products as $p) {
-            $data[] = [
-                $p->sku,
-                $p->name,
-                $p->category->name ?? '-', // Ambil nama kategori
-                $p->unit,
-                (int)$p->stock,
-                (int)$p->min_stock,
-                (float)$p->purchase_price,
-                (float)$p->price_common,
-                (float)$p->price_member,
-                (float)$p->price_wholesale,
-            ];
-        }
-
-        // 4. Generate dan Download
-        return SimpleXLSXGen::fromArray($data)
-            ->downloadAs('Data_Produk_' . date('d-m-Y') . '.xlsx');
+public function exportExcel(Request $request) 
+{
+    // 1. Tarik data sesuai filter tanggal aktif
+    $query = Capital::with('user');
+    if ($request->filled('start_date') && $request->filled('end_date')) {
+        $query->whereBetween('date', [$request->start_date, $request->end_date]);
     }
+    $capitals = $query->latest()->get();
+    $totalCapital = $query->sum('amount');
+
+    // 2. Siapkan Array untuk baris-baris Excel (Sesuai cara kerja SimpleXLSXGen)
+    $rows = [];
+
+    // Judul Besar Laporan (Gabung kolom / Merge dilakukan otomatis atau via styling jika didukung)
+    $rows[] = ['<bold><size=14>LAPORAN ALIRAN MASUK MODAL AWAL BUMDES TEGALSARI</size></bold>'];
+    
+    if ($request->filled('start_date') && $request->filled('end_date')) {
+        $rows[] = ['Periode: ' . date('d/m/Y', strtotime($request->start_date)) . ' s/d ' . date('d/m/Y', strtotime($request->end_date))];
+    } else {
+        $rows[] = ['Periode: Semua Data'];
+    }
+    
+    $rows[] = []; // Baris kosong untuk space/jarak
+
+    // 3. Header Tabel (Row ke-4) + Beri Background Dark Grey & Teks Putih Tebal
+    $rows[] = [
+        '<style bgcolor="#343a40" color="#ffffff"><bold>No</bold></style>',
+        '<style bgcolor="#343a40" color="#ffffff"><bold>Kode Registrasi</bold></style>',
+        '<style bgcolor="#343a40" color="#ffffff"><bold>Asal Sumber Modal</bold></style>',
+        '<style bgcolor="#343a40" color="#ffffff"><bold>Tanggal</bold></style>',
+        '<style bgcolor="#343a40" color="#ffffff"><bold>Jumlah Modal (Rp)</bold></style>',
+        '<style bgcolor="#343a40" color="#ffffff"><bold>Pencatat</bold></style>'
+    ];
+
+    // 4. Perulangan Data ke dalam baris Array
+    foreach ($capitals as $index => $c) {
+        $rows[] = [
+            $index + 1,
+            $c->capital_code,
+            $c->source,
+            date('d-m-Y', strtotime($c->date)),
+            // Menggunakan format nomor rupiah murni agar terdeteksi number di excel
+            (float) $c->amount, 
+            $c->user->name ?? 'Admin'
+        ];
+    }
+
+    // 5. Baris Total Akumulasi di Paling Bawah
+    $rows[] = [
+        '<style bgcolor="#e9ecef"><bold>TOTAL AKUMULASI MODAL DASAR USHA</bold></style>',
+        '<style bgcolor="#e9ecef"></style>',
+        '<style bgcolor="#e9ecef"></style>',
+        '<style bgcolor="#e9ecef"></style>',
+        '<style bgcolor="#e9ecef"><bold>' . (float)$totalCapital . '</bold></style>',
+        '<style bgcolor="#e9ecef"></style>'
+    ];
+
+    // 6. Nama File Output .xlsx
+    $fileName = 'Laporan_Modal_Awal_Bumdes_' . date('Ymd_His') . '.xlsx';
+
+    // 7. Eksekusi Pembuatan & Auto Download menggunakan Engine SimpleXLSXGen
+    SimpleXLSXGen::fromArray($rows)
+        ->setDefaultFont('Arial')
+        ->setDefaultFontSize(10)
+        ->setColWidth(1, 6)   // Lebar Kolom No
+        ->setColWidth(2, 20)  // Lebar Kolom Kode
+        ->setColWidth(3, 30)  // Lebar Kolom Asal Sumber
+        ->setColWidth(4, 15)  // Lebar Kolom Tanggal
+        ->setColWidth(5, 20)  // Lebar Kolom Jumlah
+        ->setColWidth(6, 18)  // Lebar Kolom Pencatat
+        ->downloadAs($fileName);
+
+    exit;
+}
 
     public function update(Request $request, Product $product)
     {
@@ -177,6 +226,7 @@ class ProductController extends Controller
             'price_wholesale' => 'required|numeric',
             'stock'           => 'required|integer',
             'min_stock'       => 'required|integer',
+            'product_type'    => 'required',
             'unit'       => 'required|string|max:255',
             'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
@@ -214,5 +264,33 @@ class ProductController extends Controller
 
     // 3. Hapus baris data produk dari tabel database
     $product->delete();
+    }
+
+    public function printBarcode(Request $request)
+    {
+        $request->validate([
+            'products' => 'required|array',
+        ]);
+
+        $printQueue = [];
+
+        // Looping data input rangkap print dari modal
+        foreach ($request->products as $productId => $item) {
+            $product = Product::find($productId);
+            if ($product) {
+                $qtyCetak = (int)$item['qty'];
+                
+                // Masukkan produk ke antrean print sebanyak jumlah rangkap yang diminta admin
+                for ($i = 0; $i < $qtyCetak; $i++) {
+                    $printQueue[] = [
+                        'name' => $product->name,
+                        'sku'  => $product->sku,
+                        'price'=> $product->price_common
+                    ];
+                }
+            }
+        }
+
+        return view('admin.products.print_barcode_layout', compact('printQueue'));
     }
 }

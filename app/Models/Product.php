@@ -12,6 +12,8 @@ class Product extends Model
         'name', 
         'unit', 
         'sku', 
+        'product_source',
+        'product_type', // <-- Tambahkan ini
         'stock', 
         'min_stock', 
         'purchase_price', 
@@ -24,5 +26,82 @@ class Product extends Model
     public function category()
     {
         return $this->belongsTo(Category::class);
+    }
+
+    /**
+     * Relasi ke kartu stok
+     */
+    public function stockMutations()
+    {
+        return $this->hasMany(StockMutation::class);
+    }
+
+    /**
+     * Fungsi hitung Moving Average menggunakan kolom purchase_price bawaan Anda
+     * Dipanggil saat kulakan/pembelian & saat panen masuk
+     */
+    public function addStock($qty, $newCostPrice, $mutationType, $referenceCode, $notes = null)
+    {
+        $currentStock = $this->stock;
+        $currentCost  = $this->purchase_price; // Menggunakan kolom purchase_price asli Anda
+
+        // Jika stok lama kosong/minus, pakai harga baru. Jika ada stok, hitung rata-rata berjalan.
+        if ($currentStock <= 0) {
+            $calculatedCost = $newCostPrice;
+        } else {
+            $calculatedCost = (($currentStock * $currentCost) + ($qty * $newCostPrice)) / ($currentStock + $qty);
+        }
+
+        // Update stok fisik dan update purchase_price (HPP) yang baru
+        $this->increment('stock', $qty);
+        $this->update([
+            'purchase_price' => (int) $calculatedCost
+        ]);
+
+        // Catat mutasi kartu stok
+        $this->stockMutations()->create([
+            'type'                => $mutationType,
+            'qty_in'              => $qty,
+            'qty_out'             => 0,
+            'stock_snapshot'      => $this->stock,
+            'cost_price'          => $newCostPrice, // Harga beli pada nota/panen spesifik saat ini
+            'reference_reference' => $referenceCode,
+            'notes'               => $notes,
+        ]);
+    }
+
+    /**
+     * Fungsi Potong Stok Otomatis saat Kasir POS Menjual Barang
+     */
+    public function removeStock($qty, $referenceCode)
+    {
+        $this->decrement('stock', $qty);
+
+        // Catat mutasi kartu stok keluar
+        $this->stockMutations()->create([
+            'type'                => 'penjualan',
+            'qty_in'              => 0,
+            'qty_out'             => $qty,
+            'stock_snapshot'      => $this->stock,
+            'cost_price'          => $this->purchase_price, // Nilai HPP saat barang terjual
+            'reference_reference' => $referenceCode,
+            'notes'               => 'Terjual via POS Kasir',
+        ]);
+    }
+    public function useStock($qty, $referenceCode, $notes = null)
+    {
+        // 1. Potong stok fisik produk di database
+        $this->decrement('stock', $qty);
+
+        // 2. Catat mutasi kartu stok keluar dengan tipe 'pemakaian'
+        return $this->stockMutations()->create([
+            'type'                => 'pemakaian',
+            'qty_in'              => 0,
+            'qty_out'             => $qty,
+            'stock_snapshot'      => $this->stock,
+            'cost_price'          => $this->purchase_price, // Nilai modal pakan/bahan saat ini
+            'reference_reference' => $referenceCode,
+            'notes'               => $notes ?? 'Dipakai untuk keperluan internal/produksi',
+        ]);
     }
 }

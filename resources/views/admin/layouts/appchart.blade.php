@@ -28,10 +28,7 @@
     <div id="">
        
        
-        <div class="">
-            <h3>Kasir Penjualan
-                {{ $title }}</h3>
-        </div> 
+       
         @yield('content')
     </div>
     <script src="{{ asset('asset/assetadmin/static/js/components/dark.js')}}"></script>

@@ -1,14 +1,14 @@
 <!-- Modal Edit -->
-<div class="modal fade" id="editModal{{ $product->id }}" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
+<div class="modal fade" id="editModal{{ $product->id }}" tabindex="-1" aria-hidden="true" data-bs-keyboard="false">
+    <div class="modal-dialog modal-fullscreen">
         <div class="modal-content">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title">Edit Produk: {{ $product->name }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
             <form action="{{ route('admin.products.update', $product->id) }}" method="POST"enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
-                <div class="modal-header bg-warning text-dark">
-                    <h5 class="modal-title">Edit Produk: {{ $product->name }}</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-6 mb-3">
@@ -18,6 +18,17 @@
                         <div class="col-md-3 mb-3">
                             <label class="form-label fw-bold">SKU</label>
                             <input type="text" name="sku" class="form-control" value="{{ $product->sku }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Type Produk</label>
+                            <select name="product_type" id="product_type" class="form-select" required>
+                                <option value="produk_jual" {{ old('product_type', $product->product_type) == 'produk_jual' ? 'selected' : '' }}>
+                                    Produk Jual (Muncul di Kasir POS)
+                                </option>
+                                <option value="bahan_baku" {{ old('product_type', $product->product_type) == 'bahan_baku' ? 'selected' : '' }}>
+                                    Bahan Baku (Internal Produksi)
+                                </option>
+                            </select>
                         </div>
                         <div class="col-md-3 mb-3">
                             <label class="form-label fw-bold">Satuan</label>
@@ -130,48 +141,15 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
                     <button type="submit" class="btn btn-warning">Update Produk</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
                 </div>
             </form>
         </div>
     </div>
 </div>
 
-<!-- Modal Import -->
-<div class="modal fade" id="importModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <form action="{{ route('admin.products.import') }}" method="POST" enctype="multipart/form-data">
-                @csrf
-                <div class="modal-header bg-success text-white">
-                    <h5 class="modal-title">Import Data Produk</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="alert alert-warning">
-                        <h6><i class="bi bi-info-circle"></i> Aturan Penting:</h6>
-                        <ul class="small mb-0">
-                            <li>Gunakan format file <strong>.xlsx</strong></li>
-                            <li>Kolom kategori akan dibuat otomatis jika belum ada di sistem.</li>
-                            <li>Jika SKU sudah ada, data produk akan diperbarui (Update).</li>
-                            <li>Untuk fomat importnya silahkan download <a href="{{ asset('asset/formatimport/formatimportproduk.xlsx') }}" target="_blank">Disini</a></li>
-                        </ul>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">Pilih File Excel</label>
-                        <input type="file" name="file" class="form-control" accept=".xlsx" required>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-success">Mulai Proses Import</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
+
 
 
 <!-- Modal Hapus (Sama seperti Kategori) -->

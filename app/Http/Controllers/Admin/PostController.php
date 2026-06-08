@@ -1,0 +1,96 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Post;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+
+class PostController extends Controller
+{
+    //
+public function index(Request $request)
+{
+    $query = Post::with('user');
+    
+    // Filter berdasarkan Tanggal (dibuat mulai dari tanggal tersebut)
+    if ($request->filled('start_date')) {
+        $query->whereDate('created_at', '>=', $request->start_date);
+    }
+    
+    // Filter berdasarkan User
+    if ($request->filled('user_id')) {
+        $query->where('user_id', $request->user_id);
+    }
+
+    $posts = $query->latest()->paginate(1)->withQueryString(); // withQueryString agar filter tidak hilang saat ganti halaman
+    $users = User::all();
+    
+    return view('admin.posts.index', compact('posts', 'users'));
+}
+
+    public function store(Request $request)
+    {
+        $data = $request->validate(['title' => 'required', 'content' => 'required', 'image' => 'image|max:2048']);
+        
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('posts', 'public');
+        }
+        
+        $data['user_id'] = auth()->id();
+        $data['slug'] = Str::slug($request->title);
+        
+        Post::create($data);
+        return back()->with('success', 'Berita berhasil diterbitkan!');
+    }
+    public function update(Request $request, $id)
+    {
+        // 1. Validasi
+        $request->validate([
+            'title' => 'required|max:255',
+            'content' => 'required',
+            'image' => 'nullable|image|max:2048' // max 2MB
+        ]);
+
+        $post = Post::findOrFail($id);
+
+        // 2. Persiapkan data
+        $data = [
+            'title' => $request->title,
+            'slug'  => Str::slug($request->title),
+            'content' => $request->content,
+        ];
+
+        // 3. Jika ada gambar baru
+        if ($request->hasFile('image')) {
+            // Hapus gambar lama jika ada
+            if ($post->image) {
+                Storage::disk('public')->delete($post->image);
+            }
+            // Simpan gambar baru
+            $data['image'] = $request->file('image')->store('posts', 'public');
+        }
+
+        // 4. Update data
+        $post->update($data);
+
+        return redirect()->back()->with('success', 'Berita berhasil diupdate!');
+    }
+    public function destroy($id)
+    {
+        $post = Post::findOrFail($id);
+
+        // Hapus file gambar dari folder public/posts
+        if ($post->image && Storage::disk('public')->exists($post->image)) {
+            Storage::disk('public')->delete($post->image);
+        }
+
+        $post->delete();
+
+        return redirect()->back()->with('success', 'Berita berhasil dihapus!');
+    }
+}
