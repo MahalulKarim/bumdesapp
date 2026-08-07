@@ -1,16 +1,16 @@
-@extends('admin.layouts.app')
+@extends('kasir.layouts.app')
 @php
     $title='Aset Berjalan';
 @endphp
 @section('content')
-@include('admin.layouts.component.alerts')
+@include('kasir.layouts.component.alerts')
 
 <div class="container-fluid px-4 py-3">
        <!-- HEADER TITLE -->
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
             <h5 class="fw-bold text-uppercase mb-0">Manajemen Aset Berjalan</h5>
-            <small class="text-muted">Daftar kekayaan likuid / kas / piutang jangka pendek BUMDes Tegalsari</small>
+            <small class="text-muted">Daftar kekayaan likuid / kas / piutang jangka pendek BUMDes </small>
         </div>
         <button type="button" class="btn btn-primary fw-bold px-3" data-bs-toggle="modal" data-bs-target="#modalAdd">
             ➕ Tambah Aset Berjalan
@@ -19,7 +19,7 @@
     <!-- PANEL FILTER & ACTION BUTTONS -->
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-body p-3 small">
-            <form action="{{ route('admin.current-assets.index') }}" method="GET" class="row g-2 align-items-end">
+            <form action="{{ route('kasir.current-assets.index') }}" method="GET" class="row g-2 align-items-end">
                 <div class="col-md-3">
                     <label class="small fw-bold text-secondary mb-1">Dari Tanggal Opname</label>
                     <input type="date" name="start_date" class="form-control form-control-sm" value="{{ $startDate }}">
@@ -28,7 +28,7 @@
                     <label class="small fw-bold text-secondary mb-1">Sampai Tanggal Opname</label>
                     <input type="date" name="end_date" class="form-control form-control-sm" value="{{ $endDate }}">
                 </div>
-                <div class="col-md-3">
+                {{-- <div class="col-md-3">
                     <label class="small fw-bold text-secondary mb-1">Oleh Petugas</label>
                     <select name="user_id" class="form-select form-select-sm">
                         <option value="">-- Semua Petugas --</option>
@@ -36,17 +36,17 @@
                             <option value="{{ $u->id }}" {{ $userId == $u->id ? 'selected' : '' }}>{{ $u->name }}</option>
                         @endforeach
                     </select>
-                </div>
+                </div> --}}
                 <div class="col-md-3 d-flex gap-1">
                     <button type="submit" class="btn btn-sm btn-dark flex-fill fw-bold">🔍 Filter</button>
                     @if($startDate || $endDate || $userId)
-                        <a href="{{ route('admin.current-assets.index') }}" class="btn btn-sm btn-outline-secondary">🔄 Reset</a>
+                        <a href="{{ route('kasir.current-assets.index') }}" class="btn btn-sm btn-outline-secondary">🔄 Reset</a>
                     @endif
                 </div>
             </form>
             <div class="border-top my-2 pt-2 d-flex justify-content-end gap-1">
-                <a href="{{ route('admin.current-assets.exportExcel', request()->all()) }}" class="btn btn-sm btn-success fw-bold px-3">🟢 Excel (.xlsx)</a>
-                <a href="{{ route('admin.current-assets.exportPdf', request()->all()) }}" target="_blank" class="btn btn-sm btn-danger fw-bold px-3">🔴 Cetak PDF</a>
+                <a href="{{ route('kasir.current-assets.exportExcel', request()->all()) }}" class="btn btn-sm btn-success fw-bold px-3">🟢 Excel (.xlsx)</a>
+                <a href="{{ route('kasir.current-assets.exportPdf', request()->all()) }}" target="_blank" class="btn btn-sm btn-danger fw-bold px-3">🔴 Cetak PDF</a>
             </div>
         </div>
     </div>
@@ -100,7 +100,7 @@
 <!-- MODAL TAMBAH -->
 <div class="modal fade" id="modalAdd" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <form action="{{ route('admin.current-assets.store') }}" method="POST" class="modal-content border-0 shadow small">
+        <form action="{{ route('kasir.current-assets.store') }}" method="POST" class="modal-content border-0 shadow small">
             @csrf
             <div class="modal-header bg-light">
                 <h6 class="modal-title fw-bold">Tambah Rekaman Aset Berjalan</h6>

@@ -1,5 +1,5 @@
-@extends('admin.layouts.app')
-@include('admin.layouts.component.alerts')
+@extends('kasir.layouts.app')
+@include('kasir.layouts.component.alerts')
 @php
     $title='Piutang'
 @endphp
@@ -13,7 +13,7 @@
 
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-body">
-            <form action="{{ route('admin.receivables.index') }}" method="GET" class="row g-2">
+            <form action="{{ route('kasir.receivables.index') }}" method="GET" class="row g-2">
                 <div class="col-md-5">
                     <input type="text" name="search" class="form-control form-control-sm" placeholder="Cari Kode Nota atau Nama Pelanggan..." value="{{ request('search') }}">
                 </div>
@@ -29,7 +29,7 @@
                     <button type="submit" class="btn btn-sm btn-dark w-100">🔍 Filter</button>
                 </div>
                 <div class="col-md-2">
-                    <a href="{{ route('admin.receivables.index') }}" class="btn btn-sm btn-secondary w-100">Reset</a>
+                    <a href="{{ route('kasir.receivables.index') }}" class="btn btn-sm btn-secondary w-100">Reset</a>
                 </div>
             </form>
         </div>
@@ -91,7 +91,7 @@
                         @if($rec->status !== 'lunas')
                         <div class="modal fade" id="payModal{{ $rec->id }}" tabindex="-1" aria-hidden="true">
                             <div class="modal-dialog">
-                                <form action="{{ route('admin.receivables.pay', $rec->id) }}" method="POST">
+                                <form action="{{ route('kasir.receivables.pay', $rec->id) }}" method="POST">
                                     @csrf
                                     <div class="modal-content">
                                         <div class="modal-header bg-dark text-white py-2">
@@ -203,11 +203,11 @@
         
         // Tembak URL controller show menggunakan AJAX GET
         $.ajax({
-            url: "{{ url('admin/receivables') }}/" + receivableId,
+            url: "{{ url('kasir/receivables') }}/" + receivableId,
             type: "GET",
             dataType: "JSON",
             success: function(data) {
-                $('#btn-print-pdf-modal').attr('href', "{{ url('admin/receivables') }}/" + data.id + "/print-pdf");
+                $('#btn-print-pdf-modal').attr('href', "{{ url('kasir/receivables') }}/" + data.id + "/print-pdf");
                 // 1. Isikan Data Ringkasan Atas
                 $('#hist-invoice').text(data.reference_invoice);
                 

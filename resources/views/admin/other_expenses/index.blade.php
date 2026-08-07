@@ -9,7 +9,7 @@
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
             <h5 class="fw-bold text-uppercase mb-0">Pengeluaran Lain-Lain / Operasional</h5>
-            <small class="text-muted">Kelola beban biaya harian non-stok BUMDes Tegalsari</small>
+            <small class="text-muted">Kelola beban biaya harian non-stok BUMDes </small>
         </div>
         <button type="button" class="btn btn-primary fw-bold px-3" data-bs-toggle="modal" data-bs-target="#modalAdd">
             ➕ Tambah Pengeluaran
@@ -178,7 +178,7 @@
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body text-center py-4">
-                <p class="mb-1 text-muted">Apakah kamu yakin ingin menghapus biaya operasional ini, bree?</p>
+                <p class="mb-1 text-muted">Apakah kamu yakin ingin menghapus biaya operasional ini?</p>
                 <h6 class="fw-bold text-dark mb-0" id="delete_target_title"></h6>
             </div>
             <div class="modal-footer bg-light border-top-0 d-flex justify-content-center py-2">

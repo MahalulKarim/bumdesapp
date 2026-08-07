@@ -8,6 +8,8 @@ use App\Models\Product;
 use App\Models\Purchase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+
 
 class PurchaseController extends Controller
 {
@@ -65,7 +67,7 @@ class PurchaseController extends Controller
                 $product = Product::findOrFail($item['id']);
                 
                 // Tambah stok & hitung HPP Rata-rata otomatis
-                $product->addStock($item['qty'], $item['cost_price'], 'pembelian', $purchaseCode);
+                $product->addStock(auth()->id() ?? 1,$request->purchase_date,$item['qty'], $item['cost_price'], 'pembelian', $purchaseCode);
 
                 $purchase->details()->create([
                     'product_id' => $item['id'],

@@ -1,4 +1,4 @@
-@extends('admin.layouts.appchart') <!-- Pastikan mengacu ke layout utama kamu -->
+@extends('kasir.layouts.appchart') <!-- Pastikan mengacu ke layout utama kamu -->
 @php
     $title='POS'
 @endphp
@@ -721,7 +721,7 @@ function fetchProducts(isAppend = false) {
                     }
 
                     let imgHtml = product.image 
-                        ? `<img src="/storage/${product.image}" class="card-img-top" style="height: 130px; object-fit: cover;">`
+                        ? `<img src="/product/${product.image}" class="card-img-top" style="height: 130px; object-fit: cover;">`
                         : `<div class="bg-light d-flex align-items-center justify-content-center text-muted" style="height: 130px;"><i class="bi bi-box-seam fs-2"></i></div>`;
                     
                     let infoStokTeks = globalStockPolicy === 3 ? '-' : product.stock;

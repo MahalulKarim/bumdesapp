@@ -1,5 +1,5 @@
-@extends('admin.layouts.app')
-@include('admin.layouts.component.alerts')
+@extends('kasir.layouts.app')
+@include('kasir.layouts.component.alerts')
 @php
     $title='Berita'
 @endphp
@@ -39,7 +39,7 @@
         + Tambah Berita
     </button>
 
-    <form action="{{ route('admin.posts.index') }}" method="GET" class="d-flex align-items-center gap-2">
+    <form action="{{ route('kasir.posts.index') }}" method="GET" class="d-flex align-items-center gap-2">
         <div style="width: 160px;">
             <input type="date" name="start_date" class="form-control" value="{{ request('start_date') }}">
         </div>
@@ -60,7 +60,7 @@
           
              @if(request()->filled('start_date') || request()->filled('user_id'))
                  
-            <a href="{{ route('admin.posts.index') }}" class="btn btn-secondary">Reset</a>
+            <a href="{{ route('kasir.posts.index') }}" class="btn btn-secondary">Reset</a>
             @endif
         </div>
     </form>
@@ -81,7 +81,19 @@
                     <tbody>
                         @foreach($posts as $p)
                         <tr>
-                            <td><img src="{{ asset('storage/'.$p->image) }}" width="50"></td>
+                            <td>
+
+                                @if($p->image)
+                                        <img src="{{ asset('post/' . $p->image) }}" alt="{{ $p->title }}" class="rounded border" style="width: 40px; height: 40px; object-fit: cover; background-color: #f8f9fa;">
+                                    @else
+                                        <div class="bg-light rounded border d-flex align-items-center justify-content-center text-muted" style="width: 40px; height: 40px; min-width: 40px;">
+                                            <i class="bi bi-newspaper fs-5"></i>
+                                        </div>
+                                    @endif
+                            
+                                {{-- <img src="{{ asset('post/'.$p->image) }}" width="50"> --}}
+                            
+                            </td>
                             <td>{{ $p->title }}</td>
                             <td class="text-center">
                                 <button class="btn btn-sm btn-outline-info" onclick="editModal({{ json_encode($p) }})">✏️ Edit</button>
@@ -108,7 +120,7 @@
                 <h5 class="modal-title">Form Berita</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form id="formPost" action="{{ route('admin.posts.store') }}" method="POST" enctype="multipart/form-data">
+            <form id="formPost" action="{{ route('kasir.posts.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="modal-body">
                     <div class="mb-3">
@@ -255,11 +267,11 @@
         
         // 3. Tampilkan gambar lama
         if(post.image) {
-            $('#previewEdit').attr('src', '/storage/' + post.image).show();
+            $('#previewEdit').attr('src', '/post/' + post.image).show();
         }
         
         // 4. Update route form action
-        $('#formEdit').attr('action', '/admin/posts/' + post.id);
+        $('#formEdit').attr('action', '/kasir/posts/' + post.id);
         
         // 5. Tampilkan modal
         $('#modalEdit').modal('show');
@@ -271,7 +283,7 @@
     }
     function confirmDelete(id) {
         // Arahkan action form ke route delete
-        $('#deleteForm').attr('action', '/admin/posts/' + id);
+        $('#deleteForm').attr('action', '/kasir/posts/' + id);
         // Tampilkan modal
         $('#modalDelete').modal('show');
     }

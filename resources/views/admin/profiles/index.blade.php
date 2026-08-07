@@ -24,7 +24,7 @@
                             @if($profile->logo)
                                 <div class="mt-2">
                                     <small class="text-muted">Logo saat ini:</small><br>
-                                    <img src="{{ asset('assets/logos/'.$profile->logo) }}" alt="Logo" width="100">
+                                    <img src="{{ asset('logo/'.$profile->logo) }}" alt="Logo" width="100">
                                 </div>
                             @endif
                         </div>
@@ -164,7 +164,7 @@
                 ['style', ['style']],
                 ['font', ['bold', 'underline', 'clear']],
                 ['para', ['ul', 'ol', 'paragraph']],
-                ['insert', ['link']],
+                ['insert', ['link', 'picture']],
                 ['view', ['fullscreen', 'codeview']]
             ]
         });

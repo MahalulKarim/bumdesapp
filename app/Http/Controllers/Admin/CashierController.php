@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Menu;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -25,7 +26,10 @@ class CashierController extends Controller
             })
             ->get();
 
-        return view('admin.cashiers.index', compact('cashiers'));
+           $menus = Menu::orderBy('grouping')
+            ->orderBy('sort_order')
+            ->get();
+        return view('admin.cashiers.index', compact('cashiers','menus'));
     }
 
     public function create()
@@ -50,6 +54,7 @@ class CashierController extends Controller
 
         // Langsung tetapkan role kasir menggunakan Spatie
         $user->assignRole('kasir');
+        $user->menus()->sync($request->menus ?? []);
 
         return redirect()->route('admin.cashiers.index')->with('success', 'Kasir berhasil ditambahkan!');
     }
@@ -79,7 +84,9 @@ class CashierController extends Controller
         }
 
         $user->update($data);
-
+        $user->menus()->sync(
+                $request->menus ?? []
+            );
         return redirect()->route('admin.cashiers.index')->with('success', 'Data Kasir diupdate!');
     }
 

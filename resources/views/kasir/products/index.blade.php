@@ -1,4 +1,4 @@
-@extends('admin.layouts.app')
+@extends('kasir.layouts.app')
 @php
     $title='Produk'
 @endphp
@@ -39,7 +39,7 @@
                         <i class="bi bi-file-earmark-arrow-up"></i> Import
                     </button>
 
-                    <a href="{{ route('admin.products.export', request()->all()) }}" class="btn btn-sm btn-outline-success text-nowrap">
+                    <a href="{{ route('kasir.products.export', request()->all()) }}" class="btn btn-sm btn-outline-success text-nowrap">
                         <i class="bi bi-file-earmark-arrow-down"></i> Export Excel
                     </a>
                 </div>
@@ -54,14 +54,14 @@
                         
                         <div class="d-flex flex-nowrap gap-2 overflow-x-auto pb-1" style="scrollbar-width: thin; -webkit-overflow-scrolling: touch; width: 100%;">
                             <!-- Tombol "Semua" -->
-                            <a href="{{ route('admin.products.index', array_merge(request()->except('page'), ['category_id' => ''])) }}" 
+                            <a href="{{ route('kasir.products.index', array_merge(request()->except('page'), ['category_id' => ''])) }}" 
                             class="btn btn-sm {{ request('category_id') == '' ? 'btn-primary' : 'btn-outline-primary' }} px-3 rounded text-nowrap">
                                 Semua Produk
                             </a>
 
                             <!-- Perulangan Kategori -->
                             @foreach($categories as $category)
-                                <a href="{{ route('admin.products.index', array_merge(request()->except('page'), ['category_id' => $category->id])) }}" 
+                                <a href="{{ route('kasir.products.index', array_merge(request()->except('page'), ['category_id' => $category->id])) }}" 
                                 class="btn btn-sm {{ request('category_id') == $category->id ? 'btn-primary' : 'btn-outline-primary' }} px-3 rounded text-nowrap">
                                     {{ $category->name }}
                                 </a>
@@ -72,7 +72,7 @@
 
                 <!-- Form Pencarian (Sisi Kanan Bawah) -->
                 <div class="col-md-5 p-0 d-flex justify-content-md-end">
-                    <form action="{{ route('admin.products.index') }}" method="GET" class="d-flex w-100" style="max-width: 350px;">
+                    <form action="{{ route('kasir.products.index') }}" method="GET" class="d-flex w-100" style="max-width: 350px;">
                         @if(request('category_id'))
                             <input type="hidden" name="category_id" value="{{ request('category_id') }}">
                         @endif
@@ -81,7 +81,7 @@
                         <button type="submit" class="btn btn-sm btn-secondary px-3">Cari</button>
                         
                         @if(request('search') || request('category_id'))
-                            <a href="{{ route('admin.products.index') }}" class="btn btn-sm btn-link text-muted ms-1 text-nowrap align-self-center">Reset</a>
+                            <a href="{{ route('kasir.products.index') }}" class="btn btn-sm btn-link text-muted ms-1 text-nowrap align-self-center">Reset</a>
                         @endif
                     </form>
                 </div>
@@ -124,7 +124,7 @@
                             <td>
                                 <div class="d-flex align-items-center gap-2">
                                     @if($product->image)
-                                        <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" class="rounded border" style="width: 40px; height: 40px; object-fit: cover; background-color: #f8f9fa;">
+                                        <img src="{{ asset('product/' . $product->image) }}" alt="{{ $product->name }}" class="rounded border" style="width: 40px; height: 40px; object-fit: cover; background-color: #f8f9fa;">
                                     @else
                                         <div class="bg-light rounded border d-flex align-items-center justify-content-center text-muted" style="width: 40px; height: 40px; min-width: 40px;">
                                             <i class="bi bi-box-seam fs-5"></i>
@@ -149,7 +149,7 @@
                                 <button class="m-1 btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ $product->id }}">Hapus</button>
                             </td>
                         </tr>
-                        @include('admin.products.modals') 
+                        @include('kasir.products.modals') 
                         @endforeach
                     </tbody>
                 </table>
@@ -168,7 +168,7 @@
 </div>
 <div class="modal fade" id="barcodePrintModal" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
-        <form action="{{ route('admin.products.print_barcode') }}" method="POST" target="_blank">
+        <form action="{{ route('kasir.products.print_barcode') }}" method="POST" target="_blank">
             @csrf
             <div class="modal-content">
                 <div class="modal-header bg-dark text-white py-2">
@@ -202,8 +202,8 @@
 </div>
 
 {{-- Modal Tambah --}}
-@include('admin.products.modal_add')
-@include('admin.products.modal_import')
+@include('kasir.products.modal_add')
+@include('kasir.products.modal_import')
 <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 
 <script>

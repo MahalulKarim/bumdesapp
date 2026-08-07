@@ -7,6 +7,7 @@ use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Auth;
 
 class HarvestController extends Controller
 {
@@ -23,7 +24,7 @@ class HarvestController extends Controller
         $search = $request->get('search');
 
         // Cari komoditi internal kandang berdasarkan Nama atau SKU
-        $products = Product::where(function($query) use ($search) {
+        $products = Product::where('product_type','produk_jual')->where(function($query) use ($search) {
                 $query->where('name', 'LIKE', "%{$search}%")
                       ->orWhere('sku', 'LIKE', "%{$search}%");
             })
@@ -54,7 +55,7 @@ class HarvestController extends Controller
                     $biayaInternal = (int) $item['cost_price']; // Taksiran modal pakan per pcs terbaru
 
                     // Masukkan ke stok toko & hitung Moving Average HPP berjalan
-                    $product->addStock($qtyPanen, $biayaInternal, 'panen', $referenceCode, $globalNotes);
+                    $product->addStock( auth()->id() ?? 1,$request->date, $qtyPanen, $biayaInternal, 'panen', $referenceCode, $globalNotes,);
                 }
             }
 
@@ -119,7 +120,7 @@ class HarvestController extends Controller
                     }
 
                     // PANGGIL FUNGSI BARU: Otomatis potong stok & buat kartu stok
-                    $product->useStock($qtyPakai, $referenceCode, $globalNotes);
+                    $product->useStock(auth()->id() ?? 1,$request->date,$qtyPakai, $referenceCode, $globalNotes);
                 }
             }
 

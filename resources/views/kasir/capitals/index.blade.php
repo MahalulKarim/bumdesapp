@@ -1,9 +1,9 @@
-@extends('admin.layouts.app')
+@extends('kasir.layouts.app')
 @php
     $title='Modal Awal'
 @endphp
 @section('content')
-@include('admin.layouts.component.alerts')
+@include('kasir.layouts.component.alerts')
 
 <div class="container-fluid px-4 py-3">
     <h4 class="fw-bold text-dark mb-1">💰 Registrasi Modal Awal (Ekuitas)</h4>
@@ -16,11 +16,11 @@
                     <h6 class="modal-title fw-bold text-white ">📝 Form Entry Saldo Modal</h6>
                 </div>
                 <div class="card-body bg-light ">
-                    <form action="{{ route('admin.capitals.store') }}" method="POST">
+                    <form action="{{ route('kasir.capitals.store') }}" method="POST">
                         @csrf
                         <div class="mb-2 pt-3">
                             <label class=" fw-bold text-secondary mb-1">Sumber / Pemberi Modal</label>
-                            <input type="text" name="source" class="form-control form-control" placeholder="Contoh: Pemerintah Desa Tegalsari" required>
+                            <input type="text" name="source" class="form-control form-control" placeholder="Contoh: Pemerintah Desa " required>
                         </div>
                         <div class="mb-2">
                             <label class="fw-bold text-secondary mb-1">Nominal Dana Tunai (Rp)</label>
@@ -43,7 +43,7 @@
         <div class="col-md-8" style="max-height: 80vh; overflow-y: auto;">
             <div class="card border-0 shadow-sm mb-3">
                 <div class="card-body bg-light p-3 small">
-                    <form action="{{ route('admin.capitals.index') }}" method="GET" id="filterForm" class="row g-2 align-items-end">
+                    <form action="{{ route('kasir.capitals.index') }}" method="GET" id="filterForm" class="row g-2 align-items-end">
                         <div class="col-md-4">
                             <label class="small fw-bold text-secondary mb-1">Dari Tanggal</label>
                             <input type="date" name="start_date" id="filter_start_date" class="form-control form-control-sm" value="{{ request('start_date') }}">
@@ -55,17 +55,17 @@
                         <div class="col-md-4 d-flex gap-1">
                             <button type="submit" class="btn btn-sm btn-dark flex-fill fw-bold">🔍 Filter</button>
                             @if(request('start_date') || request('end_date'))
-                                <a href="{{ route('admin.capitals.index') }}" class="btn btn-sm btn-outline-secondary">🔄 Reset</a>
+                                <a href="{{ route('kasir.capitals.index') }}" class="btn btn-sm btn-outline-secondary">🔄 Reset</a>
                             @endif
                         </div>
                     </form>
                     
                    <div class="border-top my-2 pt-2 d-flex justify-content-end gap-1">
-                        <a href="{{ route('admin.capitals.exportExcel', request()->all()) }}" class="btn btn-sm btn-success fw-bold px-3">
+                        <a href="{{ route('kasir.capitals.exportExcel', request()->all()) }}" class="btn btn-sm btn-success fw-bold px-3">
                             🟢 Export Excel
                         </a>
                         
-                        <a href="{{ route('admin.capitals.exportPdf', request()->all()) }}" target="_blank" class="btn btn-sm btn-danger fw-bold px-3">
+                        <a href="{{ route('kasir.capitals.exportPdf', request()->all()) }}" target="_blank" class="btn btn-sm btn-danger fw-bold px-3">
                             🔴 Cetak PDF / Print
                         </a>
                     </div>
@@ -74,7 +74,7 @@
 
             <div id="printArea">
                 <div class="d-none d-print-block mb-3 border-bottom pb-2">
-                    <h5 class="fw-bold mb-0">BUMDES TEGALSARI</h5>
+                    <h5 class="fw-bold mb-0">BUMDES </h5>
                     <small class="text-muted">Laporan Rekapitulasi Aliran Masuk Modal Awal / Ekuitas</small>
                     @if(request('start_date') && request('end_date'))
                         <br><small class="fw-bold text-dark">Periode Dokumen: {{ Carbon\Carbon::parse(request('start_date'))->format('d/m/Y') }} s/d {{ Carbon\Carbon::parse(request('end_date'))->format('d/m/Y') }}</small>
@@ -121,13 +121,13 @@
                                                         data-amount="{{ $c->amount }}"
                                                         data-date="{{ $c->date }}"
                                                         data-description="{{ $c->description }}"
-                                                        data-route="{{ route('admin.capitals.update', $c->id) }}">
+                                                        data-route="{{ route('kasir.capitals.update', $c->id) }}">
                                                     ✏️
                                                 </button>
                                                 <button type="button" 
                                                         class="btn btn-xs btn-outline-danger py-0 px-1 btn-trigger-delete" 
                                                         data-name="{{ $c->capital_code }}"
-                                                        data-route="{{ route('admin.capitals.destroy', $c->id) }}">
+                                                        data-route="{{ route('kasir.capitals.destroy', $c->id) }}">
                                                     🗑️
                                                 </button>
                                             </div>

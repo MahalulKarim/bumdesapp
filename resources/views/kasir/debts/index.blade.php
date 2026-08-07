@@ -1,9 +1,9 @@
-@extends('admin.layouts.app')
+@extends('kasir.layouts.app')
 @php
     $title='Hutang Pihak Ketiga';
 @endphp
 @section('content')
-@include('admin.layouts.component.alerts')
+@include('kasir.layouts.component.alerts')
 
 <div class="container-fluid px-4 py-3">
     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -13,8 +13,8 @@
         </div>
         <div class="d-flex gap-1">
             <!-- Tombol Utilities Export -->
-            <a href="{{ route('admin.third-party-debts.exportExcel', request()->all()) }}" class="btn btn-sm btn-outline-success fw-bold">🟢 Excel</a>
-            <a href="{{ route('admin.third-party-debts.exportPdf', request()->all()) }}" class="btn btn-sm btn-outline-danger fw-bold">🔴 PDF</a>
+            <a href="{{ route('kasir.third-party-debts.exportExcel', request()->all()) }}" class="btn btn-sm btn-outline-success fw-bold">🟢 Excel</a>
+            <a href="{{ route('kasir.third-party-debts.exportPdf', request()->all()) }}" class="btn btn-sm btn-outline-danger fw-bold">🔴 PDF</a>
             <button type="button" class="btn btn-sm btn-dark fw-bold" data-bs-toggle="modal" data-bs-target="#modalTambahDebt">
                 + Tambah Catatan Utang
             </button>
@@ -24,7 +24,7 @@
     <!-- FILTER & PENCARIAN -->
     <div class="card border-0 shadow-sm mb-3">
         <div class="card-body p-2 bg-light">
-            <form action="{{ route('admin.third-party-debts.index') }}" method="GET" class="row g-2 align-items-center small">
+            <form action="{{ route('kasir.third-party-debts.index') }}" method="GET" class="row g-2 align-items-center small">
                 <div class="col-md-5">
                     <input type="text" name="search" class="form-control form-control-sm" placeholder="Cari nama pemberi pinjaman..." value="{{ request('search') }}">
                 </div>
@@ -37,7 +37,7 @@
                 </div>
                 <div class="col-md-3 d-flex gap-1">
                     <button type="submit" class="btn btn-sm btn-dark w-100 fw-bold">Filter</button>
-                    <a href="{{ route('admin.third-party-debts.index') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
+                    <a href="{{ route('kasir.third-party-debts.index') }}" class="btn btn-sm btn-outline-secondary">Reset</a>
                 </div>
             </form>
         </div>
@@ -96,8 +96,8 @@
                                             📄
                                         </button>
                                         <ul class="dropdown-menu shadow small">
-                                            <li><a class="dropdown-item" href="{{ route('admin.debt-installments.exportPdf', $item->id) }}" target="_blank">🖨️ Cetak PDF</a></li>
-                                            <li><a class="dropdown-item" href="{{ route('admin.debt-installments.exportExcel', $item->id) }}">📊 Ekspor Excel</a></li>
+                                            <li><a class="dropdown-item" href="{{ route('kasir.debt-installments.exportPdf', $item->id) }}" target="_blank">🖨️ Cetak PDF</a></li>
+                                            <li><a class="dropdown-item" href="{{ route('kasir.debt-installments.exportExcel', $item->id) }}">📊 Ekspor Excel</a></li>
                                         </ul>
                                     </div>
 
@@ -146,7 +146,7 @@
                 <h6 class="modal-title fw-bold text-uppercase mb-0">➕ Catat Utang Baru</h6>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form action="{{ route('admin.third-party-debts.store') }}" method="POST" class="small">
+            <form action="{{ route('kasir.third-party-debts.store') }}" method="POST" class="small">
                 @csrf
                 <div class="modal-body">
                     <div class="mb-2">
@@ -264,7 +264,7 @@
                 <h6 class="modal-title fw-bold text-uppercase mb-0">💰 Catat Angsuran Utang</h6>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form action="{{ route('admin.debt-installments.store') }}" method="POST" class="small">
+            <form action="{{ route('kasir.debt-installments.store') }}" method="POST" class="small">
                 @csrf
                 <input type="hidden" name="third_party_debt_id" id="angsur_debt_id">
                 <div class="modal-body">

@@ -1,20 +1,20 @@
-@extends('admin.layouts.app')
+@extends('kasir.layouts.app')
 @php
     $title='Member'
 @endphp
 @section('content')
-@include('admin.layouts.component.alerts')
+@include('kasir.layouts.component.alerts')
 
 <div class="container-fluid px-4 py-3">
     <div class="d-flex justify-content-between mb-3">
        
         <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalTambah">+ Tambah Member</button>
-        <form action="{{ route('admin.members.index') }}" method="GET" class="d-flex">
+        <form action="{{ route('kasir.members.index') }}" method="GET" class="d-flex">
        
             <input type="text" name="search" class="form-control me-2" placeholder="Cari nama, telp, atau kode..." value="{{ request('search') }}">
             <button class="btn btn-outline-primary" type="submit">Cari</button>
              @if(request()->filled('search'))
-                <a href="{{ route('admin.members.index') }}" class="btn btn-outline-secondary ms-2">Reset</a>
+                <a href="{{ route('kasir.members.index') }}" class="btn btn-outline-secondary ms-2">Reset</a>
             @endif
 
     </form>
@@ -44,7 +44,7 @@
 
                     <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalHapus{{ $m->id }}">🗑️ Hapus</button>
 
-                    <a href="{{ route('admin.members.printCard', $m->id) }}" target="_blank" class="btn btn-sm btn-outline-info">
+                    <a href="{{ route('kasir.members.printCard', $m->id) }}" target="_blank" class="btn btn-sm btn-outline-info">
                         🖨️ Cetak Kartu
                     </a>
                 </td>
@@ -59,7 +59,7 @@
 
 <div class="modal fade" id="modalTambah" tabindex="-1">
     <div class="modal-dialog">
-        <form action="{{ route('admin.members.store') }}" method="POST" class="modal-content">
+        <form action="{{ route('kasir.members.store') }}" method="POST" class="modal-content">
             @csrf
             <div class="modal-header"><h5>Tambah Member</h5></div>
             <div class="modal-body">
@@ -83,7 +83,7 @@
 @foreach($members as $m)
 <div class="modal fade" id="modalEdit{{ $m->id }}" tabindex="-1">
     <div class="modal-dialog">
-        <form action="{{ route('admin.members.update', $m->id) }}" method="POST" class="modal-content">
+        <form action="{{ route('kasir.members.update', $m->id) }}" method="POST" class="modal-content">
             @csrf @method('PUT')
             <div class="modal-header"><h5>Edit Member</h5></div>
             <div class="modal-body">
@@ -106,7 +106,7 @@
 
 <div class="modal fade" id="modalHapus{{ $m->id }}" tabindex="-1">
     <div class="modal-dialog modal-sm modal-dialog-centered">
-        <form action="{{ route('admin.members.destroy', $m->id) }}" method="POST" class="modal-content">
+        <form action="{{ route('kasir.members.destroy', $m->id) }}" method="POST" class="modal-content">
             @csrf
             @method('DELETE')
             

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Product;
+use App\Models\Receivable;
 use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -163,4 +165,37 @@ public function exportExcel(Request $request)
         ->downloadAs($fileName);
     exit;
 }
+    public function destroy($id)
+    {
+
+
+
+       $transaction = Transaction::with('details.product')->findOrFail($id);
+
+         
+
+                foreach ($transaction->details as $detail) {
+
+                        $product = $detail->product;
+
+                        $product->addStock(
+                            auth()->id() ?? 1,
+                            $transaction->created_at->format('Y-m-d'),
+                            $detail->qty,
+                            $product->purchase_price, // ambil dari product
+                            'hapus dari penjualan',
+                            $transaction->invoice_code
+                        );
+                    }   
+                    $receivable = Receivable::where('transaction_id',$transaction->id)->first();
+                    if($receivable)
+                        {
+                            $receivable->delete();
+                        }
+       
+
+        $transaction->delete(); 
+
+        return back()->with('success', 'Penjualan dan mutasi stok berhasil dibatalkan.');
+    }
 }

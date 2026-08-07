@@ -7,7 +7,7 @@
 
 <div class="container-fluid px-4 py-3">
     <h4 class="fw-bold text-dark mb-1">💰 Registrasi Modal Awal (Ekuitas)</h4>
-    <p class="text-muted small">Pencatatan dana investasi atau modal segar awal luar operasional untuk perputaran kas toko.</p>
+    <p class="text-muted small">Pencatatan dana investasi atau modal segar awal luar operasional untuk perputaran kas</p>
 
     <div class="row g-3">
         <div class="col-md-4">

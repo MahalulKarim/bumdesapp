@@ -6,7 +6,7 @@
                 <h5 class="modal-title">Edit Produk: {{ $product->name }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <form action="{{ route('admin.products.update', $product->id) }}" method="POST"enctype="multipart/form-data">
+            <form action="{{ route('kasir.products.update', $product->id) }}" method="POST"enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
                 <div class="modal-body">
@@ -99,7 +99,7 @@
                                     <!-- KEADAAN 1: JIKA SUDAH ADA GAMBAR LAMA DI DATABASE -->
                                     @if($product->image)
                                         <img id="edit-image-preview-{{ $product->id }}" 
-                                            src="{{ asset('storage/' . $product->image) }}" 
+                                            src="{{ asset('product/' . $product->image) }}" 
                                             alt="Pratinjau Gambar" 
                                             style="width: 100%; height: 100%; object-fit: contain; padding: 10px; background-color: #f8f9fa;">
                                         
@@ -169,7 +169,7 @@
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
                 
                 <!-- Form Hapus yang Sesungguhnya -->
-                <form action="{{ route('admin.products.destroy', $product->id) }}" method="POST">
+                <form action="{{ route('kasir.products.destroy', $product->id) }}" method="POST">
                         @csrf @method('DELETE')
                         <button type="submit" class="btn btn-danger">Ya, Hapus</button>
                 </form>

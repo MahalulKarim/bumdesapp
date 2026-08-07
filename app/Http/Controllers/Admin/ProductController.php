@@ -3,10 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Capital;
 use App\Models\Category;
 use App\Models\Product;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Shuchkin\SimpleXLSX;
@@ -61,15 +64,28 @@ class ProductController extends Controller
         ]);
         $data = $val;
 
-        // Logika jika user mengunggah gambar
-        if ($request->hasFile('image')) {
-            // Menyimpan gambar ke folder public/products
-            $path = $request->file('image')->store('products', 'public');
-            $data['image'] = $path;
-        } else {
-            // Jika tidak di-input, di database tetap akan bernilai null
-            $data['image'] = null; 
-        }
+        // // Logika jika user mengunggah gambar
+        // if ($request->hasFile('image')) {
+        //     // Menyimpan gambar ke folder public/products
+        //     $path = $request->file('image')->store('products', 'public');
+        //     $data['image'] = $path;
+        // } else {
+        //     // Jika tidak di-input, di database tetap akan bernilai null
+        //     $data['image'] = null; 
+        // }
+        $data['image'] = null;
+
+            if ($request->hasFile('image')) {
+                $image = $request->file('image');
+                
+                // Bersihkan nama file dari spasi agar aman di URL
+                $namaOriginal = str_replace(' ', '_', $image->getClientOriginalName());
+                $nameimage = time() . '_' . $namaOriginal;
+                
+                // Pindahkan file langsung ke folder public/image_pegawai
+                $image->move(public_path('product'), $nameimage);
+                $data['image']=$nameimage;
+            }
 
         Product::create($data);
         return redirect()->back()->with('success', 'Produk berhasil ditambahkan!');
@@ -234,16 +250,25 @@ public function exportExcel(Request $request)
         $data = $val;
 
         // Jika user mengunggah gambar baru
-        if ($request->hasFile('image')) {
-            // 1. Hapus gambar lama dari server jika sebelumnya ada
-            if ($product->image) {
-                Storage::disk('public')->delete($product->image);
+       
+
+            if ($request->hasFile('image')) {
+                
+                $imagePath = public_path('product/' . $product->image);
+                if ($product->image && File::exists($imagePath)) {
+                    File::delete($imagePath);
+                }
+
+                $image = $request->file('image');
+                
+                // Bersihkan nama file dari spasi agar aman di URL
+                $namaOriginal = str_replace(' ', '_', $image->getClientOriginalName());
+                $nameimage = time() . '_' . $namaOriginal;
+                
+                // Pindahkan file langsung ke folder public/image_pegawai
+                $image->move(public_path('product'), $nameimage);
+                $data['image']=$nameimage;
             }
-
-            // 2. Simpan gambar baru ke folder produk
-            $data['image'] = $request->file('image')->store('products', 'public');
-        }
-
         // Update data ke database
         $product->update($data);
 
@@ -252,20 +277,36 @@ public function exportExcel(Request $request)
 
     public function destroy(Product $product)
     {
-     
-    // 2. Cek apakah produk ini memiliki data file gambar
-    if ($product->image) {
-        // Cek secara fisik apakah filenya memang benar-benar ada di dalam disk public
-        if (Storage::disk('public')->exists($product->image)) {
-            // Hapus file gambar dari folder penyimpanan
-            Storage::disk('public')->delete($product->image);
+        try {
+            // 1. Simpan path foto dan nama file sebelum produk didelete
+            // Misal di DB tersimpan nama filenya saja (contoh: "gambar.jpg")
+            $imagePath = public_path('product/' . $product->image);
+
+            // 2. Jalankan proses hapus produk di database terlebih dahulu
+            // Jika ada relasi di tabel lain, baris ini akan langsung melempar QueryException (catch)
+            $product->delete();
+
+            // 3. Jika berhasil lolos dari $product->delete(), baru hapus foto fisiknya
+            if ($product->image && File::exists($imagePath)) {
+                File::delete($imagePath);
+            }
+
+            return redirect()->route('admin.products.index')
+                ->with('success', 'Produk dan gambar berhasil dihapus!');
+
+        } catch (\Illuminate\Database\QueryException $e) {
+            // Jika errornya karena Foreign Key Constraint / Sudah ada relasi (Code 23000)
+            if ($e->getCode() === '23000' || str_contains($e->getMessage(), 'a foreign key constraint fails')) {
+                return redirect()->back()
+                    ->with('error', 'Gagal hapus! Data produk tidak dapat dihapus karena sudah memiliki relasi di tabel lain (riwayat transaksi/mutasi stok).');
+            }
+
+            // Jika ada error database lainnya
+            return redirect()->back()
+                ->with('error', 'Terjadi kesalahan pada database saat menghapus produk.');
         }
-    }
 
-    // 3. Hapus baris data produk dari tabel database
-    $product->delete();
     }
-
     public function printBarcode(Request $request)
     {
         $request->validate([

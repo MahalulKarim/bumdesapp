@@ -9,7 +9,7 @@
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
             <h5 class="fw-bold text-uppercase mb-0">Manajemen Aset Tetap</h5>
-            <small class="text-muted">Daftar harta jangka panjang / inventaris fisik BUMDes Tegalsari</small>
+            <small class="text-muted">Daftar harta jangka panjang / inventaris fisik BUMDes </small>
         </div>
         <button type="button" class="btn btn-primary fw-bold px-3" data-bs-toggle="modal" data-bs-target="#modalAdd">
             ➕ Tambah Aset Tetap
@@ -62,6 +62,9 @@
                         <th>Keterangan</th>
                         <th width="12%">Oleh</th>
                         <th width="15%" class="text-end">Harga Perolehan</th>
+                        <th width="15%" class="text-end">Estimasi Pemakaian (Bulan)</th>
+                        <th class="text-end text-danger">Penyusutan Periode Ini</th>
+                        <th class="text-end text-success">Nilai Buku (Neraca)</th>
                         <th width="15%" class="text-center">Aksi</th>
                     </tr>
                 </thead>
@@ -74,11 +77,15 @@
                         <td class="text-muted">{{ $item->description ?? '-' }}</td>
                         <td><span class="badge bg-secondary small">{{ $item->user->name ?? 'Sistem' }}</span></td>
                         <td class="text-end fw-bold">Rp {{ number_format($item->purchase_cost, 0, ',', '.') }}</td>
+                        <td class="text-end fw-bold">{{ $item->estimated_life }}</td>
+                        <td class="text-end text-danger">- Rp {{ number_format($item->penyusutan_periode_ini, 0, ',', '.') }}</td>
+                        
+                        <td class="text-end text-success fw-bold">Rp {{ number_format($item->nilai_buku_akhir, 0, ',', '.') }}</td>
                         <td class="text-center">
                             <button type="button" class="btn btn-xs btn-outline-primary btn-edit fw-bold me-1" 
                                     data-id="{{ $item->id }}" data-name="{{ $item->name }}"
                                     data-cost="{{ number_format($item->purchase_cost, 0, ',', '.') }}"
-                                    data-date="{{ $item->purchase_date }}" data-description="{{ $item->description }}">✏️</button>
+                                    data-date="{{ $item->purchase_date }}" data-description="{{ $item->description }} " data-estimated_life="{{ $item->estimated_life }}">✏️</button>
                             <button type="button" class="btn btn-xs btn-outline-danger btn-delete fw-bold" data-id="{{ $item->id }}" data-name="{{ $item->name }}">🗑️</button>
                         </td>
                     </tr>
@@ -101,9 +108,9 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body row g-3">
-                <div class="col-12">
+                <div class="col-md-6">
                     <label class="fw-bold mb-1">Nama Item Harta / Inventaris</label>
-                    <input type="text" name="name" class="form-control form-control-sm" required placeholder="Contoh: Sepeda Motor Honda Vario Operasional Toko">
+                    <input type="text" name="name" class="form-control form-control-sm" required placeholder="Contoh: Sepeda Motor Operasional ">
                 </div>
                 <div class="col-md-6">
                     <label class="fw-bold mb-1">Harga Perolehan Awal (Rp)</label>
@@ -112,6 +119,11 @@
                 <div class="col-md-6">
                     <label class="fw-bold mb-1">Tanggal Pembelian</label>
                     <input type="date" name="purchase_date" class="form-control form-control-sm" required value="{{ date('Y-m-d') }}">
+                </div>
+                <div class="col-md-6">
+                    <label>Masa Manfaat (Bulan)</label>
+                    <input  type="number" name="estimated_life" class="form-control" placeholder="Contoh: 48 untuk 4 tahun">
+
                 </div>
                 <div class="col-12">
                     <label class="fw-bold mb-1">Keterangan Kondisi / Lokasi</label>
@@ -135,9 +147,14 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body row g-3">
-                <div class="col-12"><label class="fw-bold mb-1">Nama Item Harta / Inventaris</label><input type="text" name="name" id="edit_name" class="form-control form-control-sm" required></div>
+                <div class="col-lg-6"><label class="fw-bold mb-1">Nama Item Harta / Inventaris</label><input type="text" name="name" id="edit_name" class="form-control form-control-sm" required></div>
                 <div class="col-md-6"><label class="fw-bold mb-1">Harga Perolehan Awal (Rp)</label><input type="text" name="purchase_cost" id="edit_cost" class="form-control form-control-sm input-rupiah" required></div>
                 <div class="col-md-6"><label class="fw-bold mb-1">Tanggal Pembelian</label><input type="date" name="purchase_date" id="edit_date" class="form-control form-control-sm" required></div>
+                <div class="col-md-6">
+                    <label>Masa Manfaat (Bulan)</label>
+                    <input  type="number" name="estimated_life" id="edit_estimated_life" class="form-control" placeholder="Contoh: 48 untuk 4 tahun">
+
+                </div>
                 <div class="col-12"><label class="fw-bold mb-1">Keterangan Kondisi</label><textarea name="description" id="edit_description" class="form-control form-control-sm" rows="2"></textarea></div>
             </div>
             <div class="modal-footer bg-light border-top-0"><button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Batal</button><button type="submit" class="btn btn-sm btn-primary fw-bold">Simpan Perubahan</button></div>
@@ -165,6 +182,7 @@
             $('#edit_name').val($(this).data('name'));
             $('#edit_cost').val($(this).data('cost'));
             $('#edit_date').val($(this).data('date'));
+            $('#edit_estimated_life').val($(this).data('estimated_life'));
             $('#edit_description').val($(this).data('description'));
             $('#modalEdit').modal('show');
         });

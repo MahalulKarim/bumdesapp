@@ -58,6 +58,7 @@ class PurchaseController extends Controller
                 'pay_amount'     => $payAmount,
                 'debt_amount'    => $debtAmount,
                 'due_date'       => $request->due_date,
+                'date'           => $request->purchase_date,
                 'user_id'        => auth()->id() ?? 1,
             ]);
 
@@ -65,7 +66,7 @@ class PurchaseController extends Controller
                 $product = Product::findOrFail($item['id']);
                 
                 // Tambah stok & hitung HPP Rata-rata otomatis
-                $product->addStock($item['qty'], $item['cost_price'], 'pembelian', $purchaseCode);
+                $product->addStock(auth()->id() ?? 1,$request->purchase_date,$item['qty'], $item['cost_price'], 'pembelian', $purchaseCode);
 
                 $purchase->details()->create([
                     'product_id' => $item['id'],

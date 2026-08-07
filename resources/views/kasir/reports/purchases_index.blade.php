@@ -1,11 +1,11 @@
-@extends('admin.layouts.app')
+@extends('kasir.layouts.app')
 
 @php
     $title = 'Laporan Pembelian';
 @endphp
 
 @section('content')
-@include('admin.layouts.component.alerts')
+@include('kasir.layouts.component.alerts')
 
 <div class="container-fluid px-4 py-3">
     <h4 class="fw-bold text-dark mb-1">📈 Laporan Analisis Pembelian Barang</h4>
@@ -13,7 +13,7 @@
 
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-body bg-light">
-            <form action="{{ route('admin.reports.purchases.index') }}" method="GET" id="filterForm" class="row g-2 align-items-end">
+            <form action="{{ route('kasir.reports.purchases.index') }}" method="GET" id="filterForm" class="row g-2 align-items-end">
                 <div class="col-md-3">
                     <label class="small fw-bold text-secondary mb-1">Dari Tanggal</label>
                     <input type="date" name="start_date" class="form-control form-control-sm" value="{{ request('start_date', $startDate->format('Y-m-d')) }}">
@@ -30,7 +30,7 @@
                         <option value="kredit" {{ request('payment_status') == 'kredit' ? 'selected' : '' }}>Kredit / Utang</option>
                     </select>
                 </div>
-                <div class="col-md-3">
+                {{-- <div class="col-md-3">
                     <label class="small fw-bold text-secondary mb-1">Kasir / Petugas</label>
                     <select name="user_id" class="form-select form-select-sm">
                         <option value="">-- Semua --</option>
@@ -40,10 +40,10 @@
                             </option>
                         @endforeach
                     </select>
-                </div>
+                </div> --}}
                 <div class="col-md-4 d-flex gap-1 pt-4">
                     <button type="submit" class="btn btn-sm btn-dark px-3">🔍 Filter</button>
-                    <a href="{{ route('admin.reports.purchases.index') }}" class="btn btn-sm btn-secondary">Reset</a>
+                    <a href="{{ route('kasir.reports.purchases.index') }}" class="btn btn-sm btn-secondary">Reset</a>
                     
                     <a href="#" id="btnExcel" class="btn btn-sm btn-success fw-semibold">🟢 Excel</a>
                     <a href="#" id="btnPdf" target="_blank" class="btn btn-sm btn-danger fw-semibold">🔴 Rekap PDF</a>
@@ -108,7 +108,7 @@
                             <td class="text-center">
                                 <div class="btn-group gap-1">
                                     <button class="btn btn-xs btn-outline-dark btn-detail-purchase" data-id="{{ $p->id }}">👁️ Detail</button>
-                                    <a href="{{ route('admin.reports.purchases.invoice', $p->id) }}" target="_blank" class="btn btn-xs btn-danger">🖨️ Faktur</a>
+                                    <a href="{{ route('kasir.reports.purchases.invoice', $p->id) }}" target="_blank" class="btn btn-xs btn-danger">🖨️ Faktur</a>
                                 </div>
                            
                             </td>
@@ -167,8 +167,8 @@ document.addEventListener("DOMContentLoaded", function() {
     const form = document.getElementById('filterForm');
     function updateExportLinks() {
         const params = new URLSearchParams(new FormData(form)).toString();
-        document.getElementById('btnExcel').href = "{{ route('admin.reports.purchases.excel') }}?" + params;
-        document.getElementById('btnPdf').href = "{{ route('admin.reports.purchases.pdf') }}?" + params;
+        document.getElementById('btnExcel').href = "{{ route('kasir.reports.purchases.excel') }}?" + params;
+        document.getElementById('btnPdf').href = "{{ route('kasir.reports.purchases.pdf') }}?" + params;
     }
     if (form) {
         form.addEventListener('change', updateExportLinks);
@@ -181,7 +181,7 @@ document.addEventListener("DOMContentLoaded", function() {
         $('#purchase-item-rows').html('<tr><td colspan="4" class="text-center">Memuat rincian barang...</td></tr>');
         
         $.ajax({
-            url: "{{ url('admin/reports/purchases') }}/" + purchaseId,
+            url: "{{ url('kasir/reports/purchases') }}/" + purchaseId,
             type: "GET",
             success: function(data) {
                 $('#det-invoice').text(data.purchase_code ?? data.invoice_number ?? data.reference_invoice);

@@ -16,14 +16,22 @@
         <div class="col-lg-8">
             <div class="card border-0 shadow-sm rounded-3">
                 <div class="card-body p-3">
-                    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
-                        <h6 class="fw-bold text-secondary mb-0">Daftar Hasil Produksi Internal</h6>
-                        
-                        <div style="width: 320px;" class="position-relative">
-                            <input type="text" id="search-harvest-input" class="form-control form-control-sm" placeholder="🔍 Cari Hasil Ternak / Kerajinan...">
-                            <div id="harvest-results-dropdown" class="list-group position-absolute w-100 shadow-lg d-none" style="z-index: 1050; max-height: 250px; overflow-y: auto;">
-                                </div>
+                    <h6 class="fw-bold border-bottom pb-2 mb-3 text-secondary">1. Daftar Hasil Produksi Internal</h6>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <div style="" class="position-relative">
+                                <label class="form-label small fw-semibold">Hasil Ternak / Panen</label>
+                                <input type="text" id="search-harvest-input" class="form-control" placeholder="🔍 Cari Hasil Ternak / Panen...">
+                                <div id="harvest-results-dropdown" class="list-group position-absolute w-100 shadow-lg d-none" style="z-index: 1050; max-height: 250px; overflow-y: auto;">
+                                    </div>
+                            </div>
+
                         </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Tanggal Panen</label>
+                            <input type="date" id="harvest-date" class="form-control" value="{{ date('Y-m-d') }}">
+                        </div>
+                        
                     </div>
 
                     <div class="table-responsive">
@@ -311,6 +319,7 @@ $(document).ready(function() {
 
         let payload = {
             notes: $('#harvest-notes').val(),
+            date: $('#harvest-date').val(),
             items: harvestItems,
             _token: '{{ csrf_token() }}'
         };

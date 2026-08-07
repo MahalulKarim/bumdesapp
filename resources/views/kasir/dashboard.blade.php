@@ -83,7 +83,7 @@
         <div class="col-12">
             <div class="card border-0 shadow-sm mb-4">
                 <div class="card-header bg-white py-3 d-flex flex-row align-items-center justify-content-between border-bottom-0">
-                    <h6 class="m-0 fw-bold text-dark">📈 Grafik Tren Total Omset Penjualan Toko (7 Hari Terakhir)</h6>
+                    <h6 class="m-0 fw-bold text-dark">📈 Grafik Tren Total Omset Penjualan Anda (7 Hari Terakhir)</h6>
                     <span class="badge bg-light text-primary px-3 py-2 border">Berdasarkan Nilai Nota Transaksi</span>
                 </div>
                 <div class="card-body">
@@ -113,7 +113,7 @@
         <div class="col-xl-6 col-lg-12">
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-header bg-white py-3 d-flex flex-row align-items-center justify-content-between border-bottom-0">
-                    <h6 class="m-0 fw-bold text-dark">📊 Kontribusi Penjualan Per Kasir</h6>
+                    <h6 class="m-0 fw-bold text-dark">📊 Kontribusi Penjualan Anda</h6>
                     <span class="badge bg-light text-success px-3 py-2 border">Total Omset Staf</span>
                 </div>
                 <div class="card-body">

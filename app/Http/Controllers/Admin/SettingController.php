@@ -11,6 +11,9 @@ class SettingController extends Controller
     //
     public function update(Request $request)
     {
+
+        dd($request->stock_policy);
+    
         Setting::where('key', 'stock_policy')->update([
             'value' => $request->stock_policy
         ]);

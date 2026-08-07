@@ -19,8 +19,10 @@ public function up()
             $table->bigInteger('total_amount')->default(0);
             $table->bigInteger('pay_amount')->default(0);
             $table->bigInteger('debt_amount')->default(0);
+            $table->date('date')->nullable();
             $table->date('due_date')->nullable();
             $table->foreignId('user_id')->constrained('users');
+          
             $table->timestamps();
         });
 
@@ -32,6 +34,7 @@ public function up()
             $table->integer('qty');
             $table->bigInteger('cost_price'); // Harga beli item pada nota ini
             $table->bigInteger('subtotal');
+           
             $table->timestamps();
         });
 
@@ -40,12 +43,15 @@ public function up()
             $table->id();
             $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
             $table->string('type', 30); // pembelian, panen, penjualan, penyesuaian
+             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->date('date'); // Tanggal penyerahan modal
             $table->integer('qty_in')->default(0);
             $table->integer('qty_out')->default(0);
             $table->integer('stock_snapshot');
             $table->bigInteger('cost_price')->default(0); // Nilai modal saat mutasi
             $table->string('reference_reference')->nullable();
             $table->text('notes')->nullable();
+           
             $table->timestamps();
         });
     }

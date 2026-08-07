@@ -18,6 +18,7 @@
                 <th width="5%">No</th>
                 <th width="15%">Tanggal Beli</th>
                 <th>Nama Komponen Aset</th>
+                <th>Estimasi Pemakaian (Bulan)</th>
                 <th>Keterangan Kondisi</th>
                 <th width="15%">Oleh</th>
                 <th width="18%" class="text-end">Harga Beli</th>
@@ -30,6 +31,7 @@
                 <td>{{ $key + 1 }}</td>
                 <td>{{ date('d-m-Y', strtotime($item->purchase_date)) }}</td>
                 <td class="fw-bold">{{ $item->name }}</td>
+                <td class="fw-bold">{{ $item->estimated_life }}</td>
                 <td>{{ $item->description ?? '-' }}</td>
                 <td>{{ $item->user->name ?? 'Sistem' }}</td>
                 <td class="text-end">Rp {{ number_format($item->purchase_cost, 0, ',', '.') }}</td>

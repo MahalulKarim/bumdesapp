@@ -61,7 +61,7 @@ for ($i = 6; $i >= 0; $i--) {
 
         // 3. Data Grafik Bar Chart (Per Kasir)
         // Mengambil total penjualan per user dengan role 'kasir'
-        $cashiers = User::role('kasir')->get();
+        $cashiers = User::where('id', auth()->id())->get();
         $cashierLabels = $cashiers->pluck('name');
         $cashierData = $cashiers->map(function($user) {
             return Transaction::where('user_id', $user->id)->sum('total_price');

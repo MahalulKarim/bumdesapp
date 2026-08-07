@@ -81,7 +81,19 @@
                     <tbody>
                         @foreach($posts as $p)
                         <tr>
-                            <td><img src="{{ asset('storage/'.$p->image) }}" width="50"></td>
+                            <td>
+
+                                @if($p->image)
+                                        <img src="{{ asset('post/' . $p->image) }}" alt="{{ $p->title }}" class="rounded border" style="width: 40px; height: 40px; object-fit: cover; background-color: #f8f9fa;">
+                                    @else
+                                        <div class="bg-light rounded border d-flex align-items-center justify-content-center text-muted" style="width: 40px; height: 40px; min-width: 40px;">
+                                            <i class="bi bi-newspaper fs-5"></i>
+                                        </div>
+                                    @endif
+                            
+                                {{-- <img src="{{ asset('post/'.$p->image) }}" width="50"> --}}
+                            
+                            </td>
                             <td>{{ $p->title }}</td>
                             <td class="text-center">
                                 <button class="btn btn-sm btn-outline-info" onclick="editModal({{ json_encode($p) }})">✏️ Edit</button>
@@ -255,7 +267,7 @@
         
         // 3. Tampilkan gambar lama
         if(post.image) {
-            $('#previewEdit').attr('src', '/storage/' + post.image).show();
+            $('#previewEdit').attr('src', '/post/' + post.image).show();
         }
         
         // 4. Update route form action

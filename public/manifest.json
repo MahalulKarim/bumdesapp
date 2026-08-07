@@ -1,0 +1,21 @@
+{
+  "name": "Member App Moku",
+  "short_name": "Moku Member",
+  "start_url": "/member/dashboard",
+  "scope": "/member/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme-color": "#0d6efd",
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

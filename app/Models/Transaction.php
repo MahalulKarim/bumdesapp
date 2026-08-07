@@ -2,10 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Member;
+use App\Models\TransactionDetail;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
 class Transaction extends Model
 {
+  
     //
     protected $fillable = [
         'invoice_code',
@@ -20,6 +24,8 @@ class Transaction extends Model
         'user_id',
         'member_id',
         'points_earned',
+        'created_at',
+        'updated_at',
     ];
     public function details() {
         return $this->hasMany(TransactionDetail::class);

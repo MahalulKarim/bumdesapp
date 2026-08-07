@@ -10,7 +10,7 @@
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
             <h5 class="fw-bold text-uppercase mb-0">Manajemen Aset Berjalan</h5>
-            <small class="text-muted">Daftar kekayaan likuid / kas / piutang jangka pendek BUMDes Tegalsari</small>
+            <small class="text-muted">Daftar kekayaan likuid / kas / piutang jangka pendek BUMDes </small>
         </div>
         <button type="button" class="btn btn-primary fw-bold px-3" data-bs-toggle="modal" data-bs-target="#modalAdd">
             ➕ Tambah Aset Berjalan

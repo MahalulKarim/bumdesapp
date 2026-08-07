@@ -1,16 +1,16 @@
-@extends('admin.layouts.app')
+@extends('kasir.layouts.app')
 @php
     $title='Laporan Penjualan'
 @endphp
 @section('content')
-@include('admin.layouts.component.alerts')
+@include('kasir.layouts.component.alerts')
 <div class="container-fluid px-4 py-3">
     <h4 class="fw-bold text-dark mb-1">📈 Laporan Analisis Penjualan Barang</h4>
     <p class="text-muted small">Monitor omset masuk, status nota piutang penjualan, dan rekapitulasi performa kasir.</p>
 
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-body bg-light">
-            <form action="{{ route('admin.reports.sales.index') }}" method="GET" id="filterForm" class="row g-2 align-items_end">
+            <form action="{{ route('kasir.reports.sales.index') }}" method="GET" id="filterForm" class="row g-2 align-items_end">
                 <div class="col-md-3">
                     <label class="small fw-bold text-secondary mb-1">Dari Tanggal</label>
                     <input type="date" name="start_date" class="form-control form-control-sm" value="{{ request('start_date', $startDate->format('Y-m-d')) }}">
@@ -27,7 +27,7 @@
                         <option value="kredit" {{ request('payment_status') == 'kredit' ? 'selected' : '' }}>Kredit / Tempo</option>
                     </select>
                 </div>
-                <div class="col-md-3">
+                {{-- <div class="col-md-3">
                     <label class="small fw-bold text-secondary mb-1">Kasir</label>
                     <select name="user_id" class="form-select form-select-sm">
                         <option value="">-- Semua Kasir --</option>
@@ -37,13 +37,13 @@
                             </option>
                         @endforeach
                     </select>
-                </div>
+                </div> --}}
                 <div class="col-md-4 d-flex gap-1 pt-4">
                     <button type="submit" class="btn btn-sm btn-dark px-3">🔍 Filter</button>
-                    <a href="{{ route('admin.reports.sales.index') }}" class="btn btn-sm btn-secondary">Reset</a>
+                    <a href="{{ route('kasir.reports.sales.index') }}" class="btn btn-sm btn-secondary">Reset</a>
                     
-                    <a href="{{ route('admin.reports.sales.excel', request().'-all') }}" id="btnExcel" class="btn btn-sm btn-success fw-semibold">🟢 Excel</a>
-                    <a href="{{ route('admin.reports.sales.pdf', request().'-all') }}" id="btnPdf" target="_blank" class="btn btn-sm btn-danger fw-semibold">🔴 Rekap PDF</a>
+                    <a href="{{ route('kasir.reports.sales.excel', request().'-all') }}" id="btnExcel" class="btn btn-sm btn-success fw-semibold">🟢 Excel</a>
+                    <a href="{{ route('kasir.reports.sales.pdf', request().'-all') }}" id="btnPdf" target="_blank" class="btn btn-sm btn-danger fw-semibold">🔴 Rekap PDF</a>
                 </div>
             </form>
         </div>
@@ -107,7 +107,7 @@
                             <td class="text-center">
                                 <div class="btn-group gap-1">
                                     <button class="btn btn-xs btn-outline-dark btn-detail-sale" data-id="{{ $sale->id }}">👁️ Detail</button>
-                                    <a href="{{ route('admin.reports.sales.invoice', $sale->id) }}" target="_blank" class="btn btn-xs btn-danger">🖨️ Faktur</a>
+                                    <a href="{{ route('kasir.reports.sales.invoice', $sale->id) }}" target="_blank" class="btn btn-xs btn-danger">🖨️ Faktur</a>
                                 </div>
                             </td>
                         </tr>
@@ -164,8 +164,8 @@ document.addEventListener("DOMContentLoaded", function() {
     const form = document.getElementById('filterForm');
     function updateExportLinks() {
         const params = new URLSearchParams(new FormData(form)).toString();
-        document.getElementById('btnExcel').href = "{{ route('admin.reports.sales.excel') }}?" + params;
-        document.getElementById('btnPdf').href = "{{ route('admin.reports.sales.pdf') }}?" + params;
+        document.getElementById('btnExcel').href = "{{ route('kasir.reports.sales.excel') }}?" + params;
+        document.getElementById('btnPdf').href = "{{ route('kasir.reports.sales.pdf') }}?" + params;
     }
     if (form) {
         form.addEventListener('change', updateExportLinks);
@@ -178,7 +178,7 @@ document.addEventListener("DOMContentLoaded", function() {
         $('#sale-item-rows').html('<tr><td colspan="4" class="text-center">Memuat rincian barang...</td></tr>');
         
         $.ajax({
-            url: "{{ url('admin/reports/sales') }}/" + saleId,
+            url: "{{ url('kasir/reports/sales') }}/" + saleId,
             type: "GET",
             success: function(data) {
                 // Menyesuaikan kolom kode nota dari tabel transaction

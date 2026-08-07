@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\StockMutation;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Shuchkin\SimpleXLSXGen;
 
@@ -22,6 +23,7 @@ class StockMutationController extends Controller
 
         // KUNCI PAGINASI: Batasi 25 data per halaman agar load super ringan
         $mutations = $query->paginate(25)->withQueryString();
+        
 
         return view('admin.reports.stock_mutation', compact('title', 'mutations', 'categories'));
     }
@@ -35,7 +37,7 @@ class StockMutationController extends Controller
 
         // 1. Tentukan Header Kolom Excel
         $data = [
-            ['No', 'Tanggal & Waktu', 'Nama Produk', 'SKU', 'Kategori', 'Tipe Mutasi', 'Masuk (+)', 'Keluar (-)', 'Sisa Stok Akhir', 'HPP Mutasi (Rp)', 'Kode Referensi', 'Keterangan']
+            ['No','Oleh', 'Tanggal Input','Tgl Nota', 'Nama Produk', 'SKU', 'Kategori', 'Tipe Mutasi', 'Masuk (+)', 'Keluar (-)', 'Sisa Stok Akhir', 'HPP Mutasi (Rp)', 'Kode Referensi', 'Keterangan']
         ];
 
         // 2. Masukkan data mutasi ke dalam array excel
@@ -45,7 +47,9 @@ class StockMutationController extends Controller
 
             $data[] = [
                 $index + 1,
-                $mut->created_at->format('Y-m-d H:i'),
+                $mut->user->name,
+                $mut->created_at->format('d-m-Y'),
+                Carbon::parse($mut->date)->format('d-m-Y'),
                 $mut->product->name ?? 'Produk Dihapus',
                 $skuFormatted,
                 $mut->product->category->name ?? 'Tanpa Kategori',
@@ -69,14 +73,22 @@ class StockMutationController extends Controller
      */
     private function buildFilterQuery(Request $request)
     {
-        $query = StockMutation::with(['product.category'])->latest();
+        $query = StockMutation::with(['product.category','user'])->latest();
 
         // 1. Filter Rentang Tanggal (Dari - Sampai)
-        if ($request->filled('start_date')) {
-            $query->whereDate('created_at', '>=', $request->start_date);
-        }
-        if ($request->filled('end_date')) {
-            $query->whereDate('created_at', '<=', $request->end_date);
+        if ($request->filled('start_date') || $request->filled('end_date')) {
+            
+            if ($request->filled('start_date')) {
+                $query->whereDate('created_at', '>=', $request->start_date);
+            }
+            
+            if ($request->filled('end_date')) {
+                $query->whereDate('created_at', '<=', $request->end_date);
+            }
+            
+        } elseif ($request->filled('nota_date')) {
+            // Hanya jalan jika rentang tanggal TIDAK diisi
+            $query->whereDate('date', $request->nota_date);
         }
 
         // 2. Filter Pencarian Text

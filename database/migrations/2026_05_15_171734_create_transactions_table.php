@@ -18,6 +18,7 @@ return new class extends Migration
             $table->decimal('pay_amount', 15, 2);     // Uang yang dibayarkan
             $table->decimal('change_amount', 15, 2);  // Kembalian
             $table->foreignId('user_id')->constrained(); // ID Kasir yang login
+         
             $table->timestamps();
         });
     }

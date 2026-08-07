@@ -294,8 +294,10 @@ $(document).ready(function() {
     }
 
     $('#btn-save-purchase').on('click', function() {
+        const $btn = $(this);
+
         if(items.length === 0) return showAlert('Daftar barang kulakan masih kosong!');
-        
+
         let total = items.reduce((sum, item) => sum + (item.qty * item.cost_price), 0);
         let pay = parseInt($('#input-pay').val()) || 0;
         let type = $('input[name="purchase_type"]:checked').val();
@@ -303,6 +305,11 @@ $(document).ready(function() {
         if (type === 'tunai' && pay < total) {
             return showAlert('Pembayaran tunai lunas tidak boleh kurang dari total nota!');
         }
+
+        // loading state
+        $btn.prop('disabled', true);
+        const originalText = $btn.html();
+        $btn.html('<i class="fa fa-spinner fa-spin"></i> Menyimpan...');
 
         let payload = {
             supplier_name: $('#supplier-name').val(),
@@ -321,7 +328,11 @@ $(document).ready(function() {
                 window.location.reload();
             }
         }).fail(function(xhr) {
-            showAlert('Gagal: ' + xhr.responseJSON.message);
+            showAlert('Gagal: ' + (xhr.responseJSON?.message || 'Terjadi kesalahan'));
+
+            // aktifkan lagi jika gagal
+            $btn.prop('disabled', false);
+            $btn.html(originalText);
         });
     });
 });

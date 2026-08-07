@@ -2,7 +2,7 @@
 <div class="modal fade" id="importModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form action="{{ route('admin.products.import') }}" method="POST" enctype="multipart/form-data">
+            <form action="{{ route('kasir.products.import') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="modal-header bg-success text-white">
                     <h5 class="modal-title">Import Data Produk</h5>

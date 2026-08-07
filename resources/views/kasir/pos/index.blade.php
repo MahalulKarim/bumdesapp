@@ -814,6 +814,7 @@ function calculateSummary() {
     });
 
     function processCheckout() {
+        alert('disini');
         let activeCart = carts[currentCartKey] || [];
         
         if (activeCart.length === 0) {
@@ -861,6 +862,7 @@ function calculateSummary() {
 
     // TAHAP EKSEKUSI DATA KE CONTROLLER LARAVEL VIA AJAX
     $('#btn-submit-checkout').on('click', function() {
+        
         let activeCart = carts[currentCartKey] || [];
         
         const subtotal = activeCart.reduce((sum, item) => sum + (item.price * item.qty), 0);

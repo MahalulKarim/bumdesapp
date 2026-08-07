@@ -287,7 +287,9 @@
 </script>
 <script>
 
-
+$(document).ready(function () {
+   let csrfToken = $('meta[name="csrf-token"]').attr('content') || $('input[name="_token"]').val();
+});
 $(document).ready(function() {
     $('#select-member').select2({
         placeholder: "-- Cari Nama / No.Telepon Member --",
@@ -721,7 +723,7 @@ function fetchProducts(isAppend = false) {
                     }
 
                     let imgHtml = product.image 
-                        ? `<img src="/storage/${product.image}" class="card-img-top" style="height: 130px; object-fit: cover;">`
+                        ? `<img src="/product/${product.image}" class="card-img-top" style="height: 130px; object-fit: cover;">`
                         : `<div class="bg-light d-flex align-items-center justify-content-center text-muted" style="height: 130px;"><i class="bi bi-box-seam fs-2"></i></div>`;
                     
                     let infoStokTeks = globalStockPolicy === 3 ? '-' : product.stock;
@@ -925,8 +927,8 @@ function formatNumber(num) {
 
 $('#btn-submit-pos').on('click', function() {
 
-
-   
+    // alert('dada');
+    let csrfToken = $('meta[name="csrf-token"]').attr('content') || $('input[name="_token"]').val();
 
     let currentTab = getCurrentTab();
     if(currentTab.cart.length === 0) return showAlert('Keranjang masih kosong!');
@@ -964,23 +966,23 @@ $('#btn-submit-pos').on('click', function() {
 
 
     
-    let dataTransaksi = {
-        cart: currentTab.cart.map(item => ({ 
-            id: item.id, 
-            qty: item.qty, 
-            price: item.price_active,
-            price_type: currentTab.priceType.replace('price_', ''),
-            payment_status: currentTab.transactionType === 'tunai' ? 'lunas' : 'kredit', 
-            payment_method: $('input[name="payment_method"]:checked').val(),
-        })),
-        
-        discount_amount: nominalDiskonRupiah, 
-        payment_status: currentTab.transactionType, // 'tunai' atau 'kredit'
-        payment_method: $('input[name="payment_method"]:checked').val(), 
-        pay_amount: userPay,
-        member_id: selectedMemberId,
-        _token: $('meta[name="csrf-token"]').attr('content')
-    };
+        let dataTransaksi = {
+            cart: currentTab.cart.map(item => ({ 
+                id: item.id, 
+                qty: item.qty, 
+                price: item.price_active,
+                price_type: currentTab.priceType.replace('price_', ''),
+                payment_status: currentTab.transactionType === 'tunai' ? 'lunas' : 'kredit', 
+                payment_method: $('input[name="payment_method"]:checked').val(),
+            })),
+            
+            discount_amount: nominalDiskonRupiah, 
+            payment_status: currentTab.transactionType, // 'tunai' atau 'kredit'
+            payment_method: $('input[name="payment_method"]:checked').val(), 
+            pay_amount: userPay,
+            member_id: selectedMemberId,
+            _token: csrfToken
+        };
 
     // console.log(dataTransaksi);
 
@@ -1065,7 +1067,7 @@ $('#form-add-member').on('submit', function(e) {
     let memberData = {
         name: $('#member-name').val(),
         phone: $('#member-phone').val(),
-        _token: $('meta[name="csrf-token"]').attr('content') // Pastikan token CSRF ikut terkirim
+        _token: csrfToken// Pastikan token CSRF ikut terkirim
     };
 
     // Kirim data ke backend Laravel

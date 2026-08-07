@@ -22,6 +22,10 @@ class Product extends Model
         'price_wholesale',
         'image', // Tambahkan ini
     ];
+
+
+
+
     // Relasi: Satu produk memiliki satu kategori
     public function category()
     {
@@ -40,7 +44,7 @@ class Product extends Model
      * Fungsi hitung Moving Average menggunakan kolom purchase_price bawaan Anda
      * Dipanggil saat kulakan/pembelian & saat panen masuk
      */
-    public function addStock($qty, $newCostPrice, $mutationType, $referenceCode, $notes = null)
+    public function addStock($user,$date,$qty, $newCostPrice, $mutationType, $referenceCode, $notes = null)
     {
         $currentStock = $this->stock;
         $currentCost  = $this->purchase_price; // Menggunakan kolom purchase_price asli Anda
@@ -61,6 +65,8 @@ class Product extends Model
         // Catat mutasi kartu stok
         $this->stockMutations()->create([
             'type'                => $mutationType,
+            'user_id'             =>$user,
+            'date'                =>$date,
             'qty_in'              => $qty,
             'qty_out'             => 0,
             'stock_snapshot'      => $this->stock,
@@ -73,22 +79,45 @@ class Product extends Model
     /**
      * Fungsi Potong Stok Otomatis saat Kasir POS Menjual Barang
      */
-    public function removeStock($qty, $referenceCode)
+    public function removeStock($user,$date,$qty, $referenceCode )
     {
         $this->decrement('stock', $qty);
 
+        
         // Catat mutasi kartu stok keluar
         $this->stockMutations()->create([
             'type'                => 'penjualan',
+            'user_id'            =>$user,
+            'date'                =>$date,
             'qty_in'              => 0,
             'qty_out'             => $qty,
             'stock_snapshot'      => $this->stock,
             'cost_price'          => $this->purchase_price, // Nilai HPP saat barang terjual
             'reference_reference' => $referenceCode,
-            'notes'               => 'Terjual via POS Kasir',
+            'notes'                => 'Terjual via POS Kasir',
         ]);
     }
-    public function useStock($qty, $referenceCode, $notes = null)
+
+   
+
+    public function cancelStock($user,$date,$qty, $biaya, $referenceCode ,$notes = null)
+    {
+        $this->decrement('stock', $qty);
+
+        // Catat mutasi kartu stok keluar
+        $this->stockMutations()->create([
+            'type'                => 'batal panen',
+            'user_id'               =>$user,
+            'date'                =>$date,
+            'qty_in'              => 0,
+            'qty_out'             => $qty,
+            'stock_snapshot'      => $this->stock,
+            'cost_price'          => $biaya, 
+            'reference_reference' => $referenceCode,
+            'notes'               => $notes,
+        ]);
+    }
+    public function useStock($user,$date,$qty, $referenceCode, $notes = null)
     {
         // 1. Potong stok fisik produk di database
         $this->decrement('stock', $qty);
@@ -96,6 +125,8 @@ class Product extends Model
         // 2. Catat mutasi kartu stok keluar dengan tipe 'pemakaian'
         return $this->stockMutations()->create([
             'type'                => 'pemakaian',
+             'user_id'            =>$user,
+            'date'                =>$date,
             'qty_in'              => 0,
             'qty_out'             => $qty,
             'stock_snapshot'      => $this->stock,
@@ -103,5 +134,12 @@ class Product extends Model
             'reference_reference' => $referenceCode,
             'notes'               => $notes ?? 'Dipakai untuk keperluan internal/produksi',
         ]);
+    }
+
+    // Di dalam file App\Models\Product.php
+    public function transactionDetails()
+    {
+        // Sesuaikan 'product_id' dengan foreign key yang ada di tabel transaction_details
+        return $this->hasMany(TransactionDetail::class, 'product_id'); 
     }
 }

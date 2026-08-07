@@ -1,9 +1,9 @@
-@extends('admin.layouts.app')
+@extends('kasir.layouts.app')
 @php
     $title='Penarikan Modal (Prive)';
 @endphp
 @section('content')
-@include('admin.layouts.component.alerts')
+@include('kasir.layouts.component.alerts')
 
 <div class="container-fluid px-4 py-3">
     <div class="row">
@@ -12,7 +12,7 @@
                 <div class="card-header bg-dark text-white py-2">
                     <h6 class="card-title mb-0 fw-bold small">💸 Catat Penarikan Prive</h6>
                 </div>
-                <form action="{{ route('admin.prives.store') }}" method="POST">
+                <form action="{{ route('kasir.prives.store') }}" method="POST">
                     @csrf
                     <div class="card-body bg-light small">
                         <div class="mb-2">
@@ -42,7 +42,7 @@
         <div class="col-md-8">
             <div class="card border-0 shadow-sm mb-3">
                 <div class="card-body bg-light p-3 small">
-                    <form action="{{ route('admin.prives.index') }}" method="GET" class="row g-2 align-items-end">
+                    <form action="{{ route('kasir.prives.index') }}" method="GET" class="row g-2 align-items-end">
                         <div class="col-md-4">
                             <label class="small fw-bold text-secondary mb-1">Dari Tanggal</label>
                             <input type="date" name="start_date" class="form-control form-control-sm" value="{{ request('start_date') }}">
@@ -54,13 +54,13 @@
                         <div class="col-md-4 d-flex gap-1">
                             <button type="submit" class="btn btn-sm btn-dark flex-fill fw-bold">🔍 Filter</button>
                             @if(request('start_date') || request('end_date'))
-                                <a href="{{ route('admin.prives.index') }}" class="btn btn-sm btn-outline-secondary">🔄</a>
+                                <a href="{{ route('kasir.prives.index') }}" class="btn btn-sm btn-outline-secondary">🔄</a>
                             @endif
                         </div>
                     </form>
                     <div class="border-top my-2 pt-2 d-flex justify-content-end gap-1">
-                        <a href="{{ route('admin.prives.exportExcel', request()->all()) }}" class="btn btn-sm btn-success fw-bold px-3">🟢 Export Excel (.xlsx)</a>
-                        <a href="{{ route('admin.prives.exportPdf', request()->all()) }}" target="_blank" class="btn btn-sm btn-danger fw-bold px-3">🔴 Cetak PDF / Print</a>
+                        <a href="{{ route('kasir.prives.exportExcel', request()->all()) }}" class="btn btn-sm btn-success fw-bold px-3">🟢 Export Excel (.xlsx)</a>
+                        <a href="{{ route('kasir.prives.exportPdf', request()->all()) }}" target="_blank" class="btn btn-sm btn-danger fw-bold px-3">🔴 Cetak PDF / Print</a>
                     </div>
                 </div>
             </div>
@@ -100,9 +100,9 @@
                                                 <button type="button" class="btn btn-xs btn-outline-warning py-0 px-1 btn-trigger-edit-prive"
                                                         data-id="{{ $p->id }}" data-code="{{ $p->prive_code }}" data-destination="{{ $p->destination }}"
                                                         data-amount="{{ $p->amount }}" data-date="{{ $p->date }}" data-description="{{ $p->description }}"
-                                                        data-route="{{ route('admin.prives.update', $p->id) }}">✏️</button>
+                                                        data-route="{{ route('kasir.prives.update', $p->id) }}">✏️</button>
                                                 <button type="button" class="btn btn-xs btn-outline-danger py-0 px-1 btn-trigger-delete" 
-                                                        data-name="{{ $p->prive_code }}" data-route="{{ route('admin.prives.destroy', $p->id) }}">🗑️</button>
+                                                        data-name="{{ $p->prive_code }}" data-route="{{ route('kasir.prives.destroy', $p->id) }}">🗑️</button>
                                             </div>
                                         </td>
                                     </tr>

@@ -37,13 +37,25 @@ class ProfileController extends Controller
             $data = $request->except(['_token', '_method', 'logo']);
 
             // 3. Proses upload jika ada file baru
-            if ($request->hasFile('logo')) {
-                $file = $request->file('logo');
-                $filename = 'logo_' . time() . '.' . $file->getClientOriginalExtension();
-                $file->move(public_path('assets/logos'), $filename);
+            // if ($request->hasFile('logo')) {
+            //     $file = $request->file('logo');
+            //     $filename = 'logo_' . time() . '.' . $file->getClientOriginalExtension();
+            //     $file->move(public_path('assets/logos'), $filename);
                 
-                // Simpan nama file ke array $data
-                $data['logo'] = $filename;
+            //     // Simpan nama file ke array $data
+            //     $data['logo'] = $filename;
+            // }
+            if ($request->hasFile('logo')) {
+                $logo = $request->file('logo');
+                
+                // Bersihkan nama file dari spasi agar aman di URL
+                $namaOriginal = str_replace(' ', '_', $logo->getClientOriginalName());
+                $namelogo = time() . '_' . $namaOriginal;
+                
+                // Pindahkan file langsung ke folder public/logo_pegawai
+                $logo->move(public_path('logo'), $namelogo);
+                $data['logo']=$namelogo;
+                
             }
 
             // --- PERBAIKANNYA DI SINI ---
@@ -85,6 +97,9 @@ class ProfileController extends Controller
    
     public function posSetting(Request $request)
     {
+
+        // dd($request);
+
         $request->validate([
             'stock_policy' => 'required|in:1,2,3',
             'pos_view' => 'required|in:1,2',

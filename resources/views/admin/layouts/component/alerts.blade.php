@@ -1,4 +1,11 @@
-            <!-- Modal Alert Bootstrap DInamis -->
+        <style>
+#posAlertModal {
+    z-index: 99999 !important;
+}
+
+
+</style>
+        <!-- Modal Alert Bootstrap DInamis -->
             <div class="modal fade" id="posAlertModal" tabindex="-1" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered modal-sm">
                     <div class="modal-content border-0 shadow">

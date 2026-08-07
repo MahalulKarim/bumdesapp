@@ -99,7 +99,7 @@
                                     <!-- KEADAAN 1: JIKA SUDAH ADA GAMBAR LAMA DI DATABASE -->
                                     @if($product->image)
                                         <img id="edit-image-preview-{{ $product->id }}" 
-                                            src="{{ asset('storage/' . $product->image) }}" 
+                                            src="{{ asset('product/' . $product->image) }}" 
                                             alt="Pratinjau Gambar" 
                                             style="width: 100%; height: 100%; object-fit: contain; padding: 10px; background-color: #f8f9fa;">
                                         
@@ -154,7 +154,7 @@
 
 <!-- Modal Hapus (Sama seperti Kategori) -->
 <div class="modal fade" id="deleteModal{{ $product->id }}" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-md">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">Konfirmasi Hapus</h5>

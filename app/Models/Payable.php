@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Payable extends Model
 {
     //
@@ -15,6 +15,11 @@ class Payable extends Model
     public function payments()
     {
         return $this->hasMany(PayablePayment::class);
+    }
+   public function purchase(): BelongsTo
+    {
+        // Karena kolomnya pas bernama 'purchase_id', Laravel otomatis tahu.
+        return $this->belongsTo(Purchase::class, 'purchase_id');
     }
 
     /**

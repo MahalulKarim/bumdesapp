@@ -16,13 +16,20 @@
         <div class="col-lg-8">
             <div class="card border-0 shadow-sm rounded-3">
                 <div class="card-body p-3">
-                    <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
-                        <h6 class="fw-bold text-danger mb-0">Daftar Bahan Baku Dipakai</h6>
-                        
-                        <div style="width: 320px;" class="position-relative">
-                            <input type="text" id="search-use-input" class="form-control form-control-sm" placeholder="🔍 Cari Pakan / Bahan Baku...">
-                            <div id="use-results-dropdown" class="list-group position-absolute w-100 shadow-lg d-none" style="z-index: 1050; max-height: 250px; overflow-y: auto;">
+                    <h6 class="fw-bold text-danger mb-0">1. Daftar Bahan Baku Dipakai</h6>
+                    <hr>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Pakan / Bahan Baku</label>
+                            <div style="" class="position-relative">
+                                <input type="text" id="search-use-input" class="form-control " placeholder="🔍 Cari Pakan / Bahan Baku...">
+                                <div id="use-results-dropdown" class="list-group position-absolute w-100 shadow-lg d-none" style="z-index: 1050; max-height: 250px; overflow-y: auto;">
                                 </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Tanggal Pakai</label>
+                            <input type="date" id="use-date" class="form-control" value="{{ date('Y-m-d') }}">
                         </div>
                     </div>
 
@@ -163,8 +170,10 @@ $(document).ready(function() {
     $('#btn-save-use').on('click', function() {
         if(useItems.length === 0) return showAlert('Daftar item pemakaian masih kosong!');
 
+        
         let payload = {
             notes: $('#use-notes').val(),
+            date: $('#use-date').val(),
             items: useItems,
             _token: '{{ csrf_token() }}'
         };

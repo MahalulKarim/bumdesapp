@@ -1,4 +1,4 @@
-@extends('admin.layouts.app')
+@extends('kasir.layouts.app')
 @section('content')
 @php
     $title='Kategori'
@@ -9,7 +9,7 @@
         <div class="col-md-4">
             <div class="card">
                 <div class="card-body">
-                    <form action="{{ route('admin.categories.store') }}" method="POST">
+                    <form action="{{ route('kasir.categories.store') }}" method="POST">
                         @csrf
                         <div class="mb-3">
                             <label for="name" class="form-label">Nama Kategori</label>
@@ -35,7 +35,7 @@
                             </div>
                             <div class="my-auto">
                                 <!-- Form Pencarian -->
-                                <form action="{{ route('admin.categories.index') }}" method="GET">
+                                <form action="{{ route('kasir.categories.index') }}" method="GET">
                                     <div class="input-group">
                                         <input type="text" name="search" class="form-control form-control-sm" 
                                         placeholder="Cari kategori..." value="{{ request('search') }}">
@@ -80,7 +80,7 @@
                                         <div class="modal fade" id="editModal{{ $category->id }}" tabindex="-1" aria-hidden="true">
                                             <div class="modal-dialog">
                                                 <div class="modal-content">
-                                                    <form action="{{ route('admin.categories.update', $category->id) }}" method="POST">
+                                                    <form action="{{ route('kasir.categories.update', $category->id) }}" method="POST">
                                                         @csrf
                                                         @method('PUT')
                                                         <div class="modal-header">
@@ -127,7 +127,7 @@
                                                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
                                                         
                                                         <!-- Form Hapus yang Sesungguhnya -->
-                                                        <form action="{{ route('admin.categories.destroy', $category->id) }}" method="POST" class="d-inline">
+                                                        <form action="{{ route('kasir.categories.destroy', $category->id) }}" method="POST" class="d-inline">
                                                             @csrf
                                                             @method('DELETE')
                                                             <button type="submit" class="btn btn-danger">Ya, Hapus Data</button>

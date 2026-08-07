@@ -1,9 +1,9 @@
-@extends('admin.layouts.app')
+@extends('kasir.layouts.app')
 @php
     $title='Laporan Posisi Modal'
 @endphp
 @section('content')
-@include('admin.layouts.component.alerts')
+@include('kasir.layouts.component.alerts')
 <div class="container-fluid px-4 py-3">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
@@ -14,7 +14,7 @@
 
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-body bg-light p-3">
-            <form action="{{ route('admin.reports.equity.index') }}" method="GET" class="row g-2 align-items-end small">
+            <form action="{{ route('kasir.reports.equity.index') }}" method="GET" class="row g-2 align-items-end small">
                 <div class="col-md-4">
                     <label class="fw-bold text-secondary mb-1">Dari Tanggal</label>
                     <input type="date" name="start_date" class="form-control form-control-sm" value="{{ $startDate }}">
@@ -26,15 +26,15 @@
                 <div class="col-md-4 d-flex gap-1">
                     <button type="submit" class="btn btn-sm btn-dark flex-fill fw-bold">🔍 Hitung Neraca</button>
                     @if($startDate || $endDate)
-                        <a href="{{ route('admin.reports.equity.index') }}" class="btn btn-sm btn-outline-secondary">🔄 Reset</a>
+                        <a href="{{ route('kasir.reports.equity.index') }}" class="btn btn-sm btn-outline-secondary">🔄 Reset</a>
                     @endif
                 </div>
             </form>
             <div class="d-flex gap-1 pt-3">
-            <a href="{{ route('admin.reports.equity.exportExcel', request()->all()) }}" class="btn btn-sm btn-success fw-bold d-inline-flex align-items-center gap-1">
+            <a href="{{ route('kasir.reports.equity.exportExcel', request()->all()) }}" class="btn btn-sm btn-success fw-bold d-inline-flex align-items-center gap-1">
                 📄 Export Excel
             </a>
-            <a href="{{ route('admin.reports.equity.exportPdf', request()->all()) }}" target="_blank" class="btn btn-sm btn-danger fw-bold d-inline-flex align-items-center gap-1">
+            <a href="{{ route('kasir.reports.equity.exportPdf', request()->all()) }}" target="_blank" class="btn btn-sm btn-danger fw-bold d-inline-flex align-items-center gap-1">
                 📕 Cetak PDF
             </a>
         </div>
@@ -74,7 +74,12 @@
                                 <td class="text-success fw-bold">➕ Nilai Buku Kapitalisasi Aset Tetap (`FixedAsset`)</td>
                                 <td class="text-end text-success fw-bold">Rp {{ number_format($totalFixedAssets, 0, ',', '.') }}</td>
                             </tr>
-
+                            <tr>
+                                 <tr class="table-danger fw-bold">
+                                <td>2. PENARIKAN MODAL (Tabel Prive)</td>
+                                <td class="text-end" width="30%">Rp {{ number_format($totalPrive, 0, ',', '.') }}</td>
+                            </tr>
+                            </tr>
                             <tr>
                                 <td class="text-danger fw-bold">
                                     ➖ Arus Keluar Belanja/Restock Barang (`Purchases` + `Payables`) <br>

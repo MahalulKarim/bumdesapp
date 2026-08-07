@@ -1,17 +1,17 @@
-@extends('admin.layouts.app')
-@include('admin.layouts.component.alerts')
+@extends('kasir.layouts.app')
+@include('kasir.layouts.component.alerts')
 @php
     $title='Profil'
 @endphp
 @section('content')
 <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.css" rel="stylesheet">
 <div class="container-fluid px-4 py-4">
-    <div class="card border-0 shadow-sm">
+    {{-- <div class="card border-0 shadow-sm">
         <div class="card-header">
             <h5 class="card-title mb-0">Profil</h5>
         </div>
         <div class="card-body p-4">
-            <form action="{{ route('admin.profiles.update',$profile->id) }}" method="POST" enctype="multipart/form-data">
+            <form action="{{ route('kasir.profiles.update',$profile->id) }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
                 
@@ -67,11 +67,11 @@
                 <button type="submit" class="btn btn-primary px-4 fw-bold">Simpan Profil</button>
             </form>
         </div>
-    </div>
+    </div> --}}
     <div class="card border-0 shadow-sm mt-4">
         <div class="card-body p-4">
             <h5 class="fw-bold mb-3">Ubah Password dan Email</h5>
-                <form action="{{ route('admin.password.update') }}" method="POST">
+                <form action="{{ route('kasir.password.update') }}" method="POST">
                     @csrf
                     @method('PUT')
                     
@@ -113,10 +113,10 @@
                 </form>
         </div>
     </div>
-    <div class="card border-0 shadow-sm mt-4">
+    {{-- <div class="card border-0 shadow-sm mt-4">
         <div class="card-body p-4">
             <h5 class="fw-bold mb-3">Pengaturan</h5>
-            <form action="{{ route('admin.pos-setting.update') }}" method="POST">
+            <form action="{{ route('kasir.pos-setting.update') }}" method="POST">
                 @csrf
                 @method('PUT')
                 <div class="row">
@@ -150,7 +150,7 @@
                 <button type="submit" class="btn btn-warning fw-bold">Update Pengaturan</button>
             </form>
         </div>
-    </div>
+    </div> --}}
 </div>
 <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.js"></script>

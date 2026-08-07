@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('price_type'); // 'common', 'member', atau 'wholesale'
             $table->decimal('price_at_transaction', 15, 2); // Harga saat dibeli (penting jika besok harga telur naik)
             $table->decimal('subtotal', 15, 2);
+          
             $table->timestamps();
         });
     }

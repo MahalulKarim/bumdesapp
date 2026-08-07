@@ -4,19 +4,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Kasir Dashboard</title>
+    <title>Dashboard - Admin {{$title}}</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     
+     @if($globalProfile && $globalProfile->logo)
+     <!-- Favicons -->
+        <link href="{{ asset('logo/' . $globalProfile->logo)??'-' }}" rel="icon">
+        <link href="{{ asset('logo/' . $globalProfile->logo)?? '-' }}" rel="apple-touch-icon">
+                        
+    @else
+                       
+    @endif
     
-    
-    <link rel="shortcut icon" href="{{asset('asset/assetadmin/compiled/svg/favicon.svg')}}" type="image/x-icon">
-    <link rel="shortcut icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAiCAYAAADRcLDBAAAEs2lUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4KPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iWE1QIENvcmUgNS41LjAiPgogPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4KICA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIgogICAgeG1sbnM6ZXhpZj0iaHR0cDovL25zLmFkb2JlLmNvbS9leGlmLzEuMC8iCiAgICB4bWxuczp0aWZmPSJodHRwOi8vbnMuYWRvYmUuY29tL3RpZmYvMS4wLyIKICAgIHhtbG5zOnBob3Rvc2hvcD0iaHR0cDovL25zLmFkb2JlLmNvbS9waG90b3Nob3AvMS4wLyIKICAgIHhtbG5zOnhtcD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLyIKICAgIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIgogICAgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIKICAgZXhpZjpQaXhlbFhEaW1lbnNpb249IjMzIgogICBleGlmOlBpeGVsWURpbWVuc2lvbj0iMzQiCiAgIGV4aWY6Q29sb3JTcGFjZT0iMSIKICAgdGlmZjpJbWFnZVdpZHRoPSIzMyIKICAgdGlmZjpJbWFnZUxlbmd0aD0iMzQiCiAgIHRpZmY6UmVzb2x1dGlvblVuaXQ9IjIiCiAgIHRpZmY6WFJlc29sdXRpb249Ijk2LjAiCiAgIHRpZmY6WVJlc29sdXRpb249Ijk2LjAiCiAgIHBob3Rvc2hvcDpDb2xvck1vZGU9IjMiCiAgIHBob3Rvc2hvcDpJQ0NQcm9maWxlPSJzUkdCIElFQzYxOTY2LTIuMSIKICAgeG1wOk1vZGlmeURhdGU9IjIwMjItMDMtMzFUMTA6NTA6MjMrMDI6MDAiCiAgIHhtcDpNZXRhZGF0YURhdGU9IjIwMjItMDMtMzFUMTA6NTA6MjMrMDI6MDAiPgogICA8eG1wTU06SGlzdG9yeT4KICAgIDxyZGY6U2VxPgogICAgIDxyZGY6bGkKICAgICAgc3RFdnQ6YWN0aW9uPSJwcm9kdWNlZCIKICAgICAgc3RFdnQ6c29mdHdhcmVBZ2VudD0iQWZmaW5pdHkgRGVzaWduZXIgMS4xMC4xIgogICAgICBzdEV2dDp3aGVuPSIyMDIyLTAzLTMxVDEwOjUwOjIzKzAyOjAwIi8+CiAgICA8L3JkZjpTZXE+CiAgIDwveG1wTU06SGlzdG9yeT4KICA8L3JkZjpEZXNjcmlwdGlvbj4KIDwvcmRmOlJERj4KPC94OnhtcG1ldGE+Cjw/eHBhY2tldCBlbmQ9InIiPz5V57uAAAABgmlDQ1BzUkdCIElFQzYxOTY2LTIuMQAAKJF1kc8rRFEUxz9maORHo1hYKC9hISNGTWwsRn4VFmOUX5uZZ36oeTOv954kW2WrKLHxa8FfwFZZK0WkZClrYoOe87ypmWTO7dzzud97z+nec8ETzaiaWd4NWtYyIiNhZWZ2TvE946WZSjqoj6mmPjE1HKWkfdxR5sSbgFOr9Ll/rXoxYapQVik8oOqGJTwqPL5i6Q5vCzeo6dii8KlwpyEXFL519LjLLw6nXP5y2IhGBsFTJ6ykijhexGra0ITl5bRqmWU1fx/nJTWJ7PSUxBbxJkwijBBGYYwhBgnRQ7/MIQIE6ZIVJfK7f/MnyUmuKrPOKgZLpEhj0SnqslRPSEyKnpCRYdXp/9++msneoFu9JgwVT7b91ga+LfjetO3PQ9v+PgLvI1xkC/m5A+h7F32zoLXug38dzi4LWnwHzjeg8UGPGbFfySvuSSbh9QRqZ6H+Gqrm3Z7l9zm+h+iafNUV7O5Bu5z3L/wAdthn7QIme0YAAAAJcEhZcwAADsQAAA7EAZUrDhsAAAJTSURBVFiF7Zi9axRBGIefEw2IdxFBRQsLWUTBaywSK4ubdSGVIY1Y6HZql8ZKCGIqwX/AYLmCgVQKfiDn7jZeEQMWfsSAHAiKqPiB5mIgELWYOW5vzc3O7niHhT/YZvY37/swM/vOzJbIqVq9uQ04CYwCI8AhYAlYAB4Dc7HnrOSJWcoJcBS4ARzQ2F4BZ2LPmTeNuykHwEWgkQGAet9QfiMZjUSt3hwD7psGTWgs9pwH1hC1enMYeA7sKwDxBqjGnvNdZzKZjqmCAKh+U1kmEwi3IEBbIsugnY5avTkEtIAtFhBrQCX2nLVehqyRqFoCAAwBh3WGLAhbgCRIYYinwLolwLqKUwwi9pxV4KUlxKKKUwxC6ZElRCPLYAJxGfhSEOCz6m8HEXvOB2CyIMSk6m8HoXQTmMkJcA2YNTHm3congOvATo3tE3A29pxbpnFzQSiQPcB55IFmFNgFfEQeahaAGZMpsIJIAZWAHcDX2HN+2cT6r39GxmvC9aPNwH5gO1BOPFuBVWAZue0vA9+A12EgjPadnhCuH1WAE8ivYAQ4ohKaagV4gvxi5oG7YSA2vApsCOH60WngKrA3R9IsvQUuhIGY00K4flQG7gHH/mLytB4C42EgfrQb0mV7us8AAMeBS8mGNMR4nwHamtBB7B4QRNdaS0M8GxDEog7iyoAguvJ0QYSBuAOcAt71Kfl7wA8DcTvZ2KtOlJEr+ByyQtqqhTyHTIeB+ONeqi3brh+VgIN0fohUgWGggizZFTplu12yW8iy/YLOGWMpDMTPXnl+Az9vj2HERYqPAAAAAElFTkSuQmCC" type="image/png">
-    
+   
+   
 
 
   <link rel="stylesheet" href="{{asset('asset/assetadmin/compiled/css/app.css')}}">
   <link rel="stylesheet" href="{{asset('asset/assetadmin/compiled/css/app-dark.css')}}">
   <link rel="stylesheet" href="{{asset('asset/assetadmin/compiled/css/iconly.css')}}">
   <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+  <link rel="manifest" href="/manifest-admin.json">
 </head>
 
 <body>
@@ -29,11 +38,10 @@
             <div class="logo">
                 <a href="{{ route('admin.dashboard') }}">
                    @if($globalProfile && $globalProfile->logo)
-                        <img src="{{ asset('assets/logos/' . $globalProfile->logo) }}" alt="Logo" style="height: 50px;">
+                        <img src="{{ asset('logo/' . $globalProfile->logo) }}" alt="Logo" style="height: 50px;">
                     @else
                         <span class="fw-bold">Admin</span>
                     @endif
-                
                 </a>
             </div>
             <div class="theme-toggle d-flex gap-2  align-items-center mt-2">
@@ -80,13 +88,29 @@
                     <span>Dashboard</span>
                 </a>
             </li>
-             <li
+            <li
+                class="sidebar-item  has-sub {{ in_array($title, ['POS', 'Penjualan']) ? 'active' : '' }}">
+                <a href="#" class='sidebar-link'>
+                    
+                    <i class="bi bi-pc-display-horizontal"></i>
+                    <span>Penjualan</span>
+                </a>                
+                <ul class="submenu ">
+                    <li class="submenu-item {{($title=='POS')? 'active':''}}">
+                        <a href="{{ route('admin.pos.index') }}" class="submenu-link ">POS</a>
+                    </li>                    
+                    <li class="submenu-item {{($title=='Penjualan')? 'active':''}}">
+                        <a href="{{ route('admin.pos.penjualan') }}" class="submenu-link ">Penjualan</a>
+                    </li>                                
+                </ul>
+            </li>
+             {{-- <li
                 class="sidebar-item {{($title=='POS')? 'active':''}}" >
                 <a href="{{ route('admin.pos.index') }}" class='sidebar-link' target='_blank'>
                     <i class="bi bi-pc-display-horizontal"></i>
                     <span>Penjualan</span>
                 </a>
-            </li>
+            </li> --}}
             <li
                 class="sidebar-item {{($title=='Pembelian')? 'active':''}}" >
                 <a href="{{ route('admin.purchase.index') }}" class='sidebar-link'>
@@ -94,6 +118,13 @@
                     <span>Pembelian</span>
                 </a>
             </li>
+            {{-- <li
+                class="sidebar-item {{($title=='Pengembalian Transaksi')? 'active':''}}" >
+                <a href="{{ route('admin.returnstock.index') }}" class='sidebar-link'>
+                    <i class="bi bi-arrow-repeat"></i>
+                    <span>Retur Transaksi</span>
+                </a>
+            </li> --}}
             <li
                 class="sidebar-item  has-sub {{ in_array($title, ['Produk', 'Kategori', 'Kartu Stok']) ? 'active' : '' }}">
                 <a href="#" class='sidebar-link'>
@@ -171,7 +202,7 @@
                 </ul>
             </li>
             <li
-                class="sidebar-item  has-sub {{ in_array($title, ['Laporan Penjualan', 'Laporan Pembelian']) ? 'active' : '' }}">
+                class="sidebar-item  has-sub {{ in_array($title, ['Laporan Penjualan', 'Laporan Pembelian','Laporan Produksi','Laporan Pemakaian Bahan Baku','Laporan Buku Besar','Laporan Neraca','Laporan Laba Rugi']) ? 'active' : '' }}">
                 <a href="#" class='sidebar-link'>
                     <i class="bi bi-file"></i>
                     <span>Laporan</span>
@@ -186,6 +217,25 @@
                         <a href="{{ route('admin.reports.purchases.index') }}" class="submenu-link">Laporan Pembelian</a>
                         
                     </li>                      
+                    <li class="submenu-item  {{($title=='Laporan Produksi')? 'active':''}}">
+                        <a href="{{ route('admin.reports.harvest.index') }}" class="submenu-link">Laporan Hasil Produksi</a>
+                        
+                    </li>                      
+                    <li class="submenu-item  {{($title=='Laporan Pemakaian Bahan Baku')? 'active':''}}">
+                        <a href="{{ route('admin.reports.harvestPemakaian.index') }}" class="submenu-link">Laporan Pem. Bahan Baku</a>
+                    </li>       
+                    <li class="submenu-item  {{($title=='Laporan Neraca')? 'active':''}}">
+                        <a href="{{ route('admin.neraca.index') }}" class="submenu-link">Laporan Neraca</a>
+                        
+                    </li>                
+                    <li class="submenu-item  {{($title=='Laba Rugi')? 'active':''}}">
+                        <a href="{{ route('admin.labarugi.index') }}" class="submenu-link">Laporan Laba Rugi</a>
+                        
+                    </li>                
+                    {{-- <li class="submenu-item  {{($title=='Laporan Buku Besar')? 'active':''}}">
+                        <a href="{{ route('admin.ledger.cash') }}" class="submenu-link">Laporan Buku Besar</a>
+                        
+                    </li>                       --}}
                     
                 </ul>
             </li>
@@ -209,6 +259,7 @@
                         <a href="{{ route('admin.reports.equity.index') }}" class="submenu-link">Laporan Posisi Modal</a>
                         
                     </li>                      
+                                         
                     
                 </ul>
             </li>
@@ -233,7 +284,7 @@
                 </ul>
             </li>
             <li
-                class="sidebar-item  has-sub {{ in_array($title, ['Aset Tetap', 'Aset Berjalan']) ? 'active' : '' }}">
+                class="sidebar-item  has-sub {{ in_array($title, ['Aset Tetap', 'Aset Berjalan','Aset Biologis']) ? 'active' : '' }}">
                 <a href="#" class='sidebar-link'>
                     <i class="bi bi-archive-fill"></i>
                     <span>Aset</span>
@@ -246,6 +297,10 @@
                     </li>                                       
                     <li class="submenu-item  {{($title=='Aset Berjalan')? 'active':''}}">
                         <a href="{{ route('admin.current-assets.index') }}" class="submenu-link">Aset Berjalan</a>
+                        
+                    </li>                      
+                    <li class="submenu-item  {{($title=='Aset Biologis')? 'active':''}}">
+                        <a href="{{ route('admin.biological-assets.index') }}" class="submenu-link">Aset Biologis</a>
                         
                     </li>                      
                                       
@@ -272,6 +327,13 @@
                 <a href="{{ route('admin.profiles.index') }}" class='sidebar-link'>
                     <i class="bi bi-gear"></i>
                     <span>Profil & Pengaturan</span>
+                </a>
+            </li>
+            <li
+                class="sidebar-item {{($title=='Arsip')? 'active':''}}" >
+                <a href="{{ route('admin.arsips.index') }}" class='sidebar-link'>
+                   <i class="bi bi-archive-fill"></i>
+                    <span>Arsip</span>
                 </a>
             </li>
             <li
@@ -361,6 +423,19 @@
         </div>
     </div>
 </footer>
+
+<div class="modal fade" id="globalLoading" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 bg-transparent text-center shadow-none">
+            <div class="d-flex flex-column align-items-center">
+                <div class="spinner-border text-primary" style="width:3rem;height:3rem;" role="status"></div>
+                <div class="mt-3 text-white fw-bold">Memproses...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
         </div>
     </div>
     <script src="{{ asset('asset/assetadmin/static/js/components/dark.js')}}"></script>
@@ -428,6 +503,16 @@
 </body>
 
 <script>
+    function showLoading() {
+    let modal = new bootstrap.Modal(document.getElementById('globalLoading'));
+    modal.show();
+}
+
+function hideLoading() {
+    let modalEl = document.getElementById('globalLoading');
+    let modal = bootstrap.Modal.getInstance(modalEl);
+    if (modal) modal.hide();
+}
 document.addEventListener("DOMContentLoaded", function() {
     // 1. Inisialisasi Modal Global Sekali Saja
     const deleteModalEl = document.getElementById('globalDeleteModal');
@@ -458,5 +543,14 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 });
+</script>
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register("{{ asset('sw.js') }}")
+                .then(reg => console.log('PWA Registered Successfully!'))
+                .catch(err => console.error('PWA Registration Failed:', err));
+        });
+    }
 </script>
 </html>

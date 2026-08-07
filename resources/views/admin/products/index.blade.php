@@ -124,7 +124,7 @@
                             <td>
                                 <div class="d-flex align-items-center gap-2">
                                     @if($product->image)
-                                        <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" class="rounded border" style="width: 40px; height: 40px; object-fit: cover; background-color: #f8f9fa;">
+                                        <img src="{{ asset('product/' . $product->image) }}" alt="{{ $product->name }}" class="rounded border" style="width: 40px; height: 40px; object-fit: cover; background-color: #f8f9fa;">
                                     @else
                                         <div class="bg-light rounded border d-flex align-items-center justify-content-center text-muted" style="width: 40px; height: 40px; min-width: 40px;">
                                             <i class="bi bi-box-seam fs-5"></i>

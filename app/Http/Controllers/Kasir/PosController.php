@@ -10,6 +10,7 @@ use App\Models\Receivable;
 use App\Models\Setting;
 use App\Models\Transaction;
 use App\Models\TransactionDetail;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -212,7 +213,7 @@ public function store(Request $request)
                 if ($stockPolicy == '1' || $stockPolicy == '2') {
                     // Menggunakan fungsi kustom model untuk memotong stok fisik 
                     // sekaligus mencatat histori ke kartu stok (stock_mutations) secara otomatis
-                    $product->removeStock($buyQty, $invoiceCode); 
+                     $product->removeStock(auth()->id() ?? 1, $date = Carbon::now()->format('Y-m-d'),$buyQty, $invoiceCode); 
                 }
             }
         }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Payable;
 use App\Models\Purchase;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -139,24 +140,65 @@ public function index(Request $request)
     }
 
     public function exportPDF(Request $request)
-{
-    // 1. Ambil Parameter Filter
-    $startDate = $request->filled('start_date') ? Carbon::parse($request->start_date)->startOfDay() : now()->subDays(30)->startOfDay();
-    $endDate = $request->filled('end_date') ? Carbon::parse($request->end_date)->endOfDay() : now()->endOfDay();
+    {
+        // 1. Ambil Parameter Filter
+        $startDate = $request->filled('start_date') ? Carbon::parse($request->start_date)->startOfDay() : now()->subDays(30)->startOfDay();
+        $endDate = $request->filled('end_date') ? Carbon::parse($request->end_date)->endOfDay() : now()->endOfDay();
 
-    // 2. Query Data dengan Filter (Sama dengan Excel)
-    $purchases = Purchase::with(['user'])
-                    ->whereBetween('created_at', [$startDate, $endDate])
-                    ->when($request->payment_status, function($q) use ($request){
-                        return $q->where('payment_status', $request->payment_status);
-                    })
-                    ->when($request->user_id, function($q) use ($request){
-                        return $q->where('user_id', $request->user_id);
-                    })
-                    ->latest()->get();
+        // 2. Query Data dengan Filter (Sama dengan Excel)
+        $purchases = Purchase::with(['user'])
+                        ->whereBetween('created_at', [$startDate, $endDate])
+                        ->when($request->payment_status, function($q) use ($request){
+                            return $q->where('payment_status', $request->payment_status);
+                        })
+                        ->when($request->user_id, function($q) use ($request){
+                            return $q->where('user_id', $request->user_id);
+                        })
+                        ->latest()->get();
 
-    // 3. Return ke View khusus PDF
-    // Pastikan file view ini ada di: resources/views/admin/reports/purchases_pdf.blade.php
-    return view('admin.reports.purchases_pdf', compact('purchases', 'startDate', 'endDate'));
-}
+        // 3. Return ke View khusus PDF
+        // Pastikan file view ini ada di: resources/views/admin/reports/purchases_pdf.blade.php
+        return view('admin.reports.purchases_pdf', compact('purchases', 'startDate', 'endDate'));
+    }
+
+    public function destroy($id)
+    {
+
+        $purchase = Purchase::with('details.product')->findOrFail($id);
+
+         
+        
+
+                foreach ($purchase->details as $detail) {
+
+                        $product = $detail->product;
+
+                        $product->removeStock(
+                            auth()->id() ?? 1,
+                            $purchase->created_at->format('Y-m-d'),
+                            $detail->qty,
+                            $product->purchase_price, // ambil dari product
+                            'hapus dari pembelian',
+                            $purchase->purchase_code
+                        );
+                    }   
+
+
+
+
+                    $payables = Payable::where('purchase_id',$purchase->id)->first();
+                    if($payables)
+                        {
+                            $payables->delete();
+                        }
+       
+
+                                   
+        $purchase->delete(); 
+
+
+
+        return back()->with('success', 'Pembelian dan mutasi stok berhasil dibatalkan.');
+    }
+
 }

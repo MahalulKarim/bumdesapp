@@ -1,5 +1,5 @@
-@extends('admin.layouts.app')
-@include('admin.layouts.component.alerts')
+@extends('kasir.layouts.app')
+@include('kasir.layouts.component.alerts')
 @php
     $title='Hutang'
 @endphp
@@ -16,7 +16,7 @@
 
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-body">
-            <form action="{{ route('admin.payables.index') }}" method="GET" class="row g-2">
+            <form action="{{ route('kasir.payables.index') }}" method="GET" class="row g-2">
                 <div class="col-md-5">
                     <input type="text" name="search" class="form-control form-control-sm" placeholder="Cari Nota Beli atau Nama Supplier..." value="{{ request('search') }}">
                 </div>
@@ -30,7 +30,7 @@
                 </div>
                 <div class="col-md-4">
                     <button type="submit" class="btn btn-sm btn-dark">🔍 Filter</button>
-                    <a href="{{ route('admin.payables.index') }}" class="btn btn-sm btn-secondary">Reset</a>
+                    <a href="{{ route('kasir.payables.index') }}" class="btn btn-sm btn-secondary">Reset</a>
                 </div>
             </form>
         </div>
@@ -81,7 +81,7 @@
 
                     <div class="modal fade" id="payDebtModal{{ $pay->id }}" tabindex="-1" aria-hidden="true">
                         <div class="modal-dialog">
-                            <form action="{{ route('admin.payables.pay', $pay->id) }}" method="POST">
+                            <form action="{{ route('kasir.payables.pay', $pay->id) }}" method="POST">
                                 @csrf
                                 <div class="modal-content">
                                     <div class="modal-header bg-danger text-white py-2">
@@ -180,12 +180,12 @@ $(document).ready(function() {
         $('#history-payable-table-body').html('<tr><td colspan="5" class="text-center py-3">⏳ Memuat riwayat utang...</td></tr>');
         
         $.ajax({
-            url: "{{ url('admin/payables') }}/" + payableId,
+            url: "{{ url('kasir/payables') }}/" + payableId,
             type: "GET",
             dataType: "JSON",
             success: function(data) {
                 // Set Link URL Cetak PDF Dinamis
-                $('#btn-print-payable-pdf').attr('href', "{{ url('admin/payables') }}/" + data.id + "/print-pdf");
+                $('#btn-print-payable-pdf').attr('href', "{{ url('kasir/payables') }}/" + data.id + "/print-pdf");
 
                 // Isi Ringkasan Atas
                 $('#p-invoice').text(data.reference_number);

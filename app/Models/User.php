@@ -30,4 +30,13 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function menus()
+    {
+        return $this->belongsToMany(
+            Menu::class,
+            'user_menus',
+            'user_id',
+            'menu_id'
+        )->orderBy('sort_order');
+    }
 }

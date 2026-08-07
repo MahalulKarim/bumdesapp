@@ -3,7 +3,9 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use Database\Seeders\ProfileSeeder;
 use Database\Seeders\RolePermissionSeeder;
+use Database\Seeders\SettingSeeder;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -20,6 +22,8 @@ class DatabaseSeeder extends Seeder
 
        $this->call([
             RolePermissionSeeder::class,
+            ProfileSeeder::class,
+            SettingSeeder::class,
         ]);
     }
 }

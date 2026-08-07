@@ -40,7 +40,7 @@
                 </div>
                 <div class="col-md-4 d-flex gap-1 pt-4">
                     <button type="submit" class="btn btn-sm btn-dark px-3">🔍 Filter</button>
-                    <a href="{{ route('admin.reports.sales.index') }}" class="btn btn-sm btn-secondary">Reset</a>
+                    <a href="{{ route('admin.reports.sales.index') }}" class="btn btn-sm btn-secondary">🔄 Reset</a>
                     
                     <a href="{{ route('admin.reports.sales.excel', request().'-all') }}" id="btnExcel" class="btn btn-sm btn-success fw-semibold">🟢 Excel</a>
                     <a href="{{ route('admin.reports.sales.pdf', request().'-all') }}" id="btnPdf" target="_blank" class="btn btn-sm btn-danger fw-semibold">🔴 Rekap PDF</a>
@@ -108,6 +108,15 @@
                                 <div class="btn-group gap-1">
                                     <button class="btn btn-xs btn-outline-dark btn-detail-sale" data-id="{{ $sale->id }}">👁️ Detail</button>
                                     <a href="{{ route('admin.reports.sales.invoice', $sale->id) }}" target="_blank" class="btn btn-xs btn-danger">🖨️ Faktur</a>
+                                    <button type="button" 
+                                            class="btn btn-xs btn-outline-danger" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#deleteModal" 
+                                            data-id="{{ $sale->id }}"
+                                            data-url="{{ route('admin.reports.sales.destroy', $sale->id) }}">
+                                        🗑️ Hapus
+                                    </button>
+                                
                                 </div>
                             </td>
                         </tr>
@@ -157,8 +166,39 @@
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-md">
+        <form id="deleteForm" method="POST">
+            @csrf
+            @method('DELETE')
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">Konfirmasi Hapus</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Apakah Anda yakin ingin hapus permanen transaksi penjualan ini? 
+                       <br><strong>Jika ya semua data yang berkaitan dengan Transaksi ini akan ikut terhapus</strong></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-danger">Ya!</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
 <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 <script>
+    const deleteModal = document.getElementById('deleteModal');
+    deleteModal.addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget;
+        const url = button.getAttribute('data-url');
+        const form = document.getElementById('deleteForm');
+        form.action = url;
+    });
+
 document.addEventListener("DOMContentLoaded", function() {
     // 1. Dinamisasikan Parameter Link Export Agar Sesuai Dengan Filter Tanggal User Saat Ini
     const form = document.getElementById('filterForm');
